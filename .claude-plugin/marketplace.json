@@ -89,6 +89,20 @@
       ],
       "homepage": "https://github.com/feza-co/FezaPlugin/tree/main/plugins/feza-toolkit",
       "license": "MIT"
+    },
+    {
+      "name": "feza-sunum",
+      "source": "./plugins/feza-sunum",
+      "description": "Presentation skills for hackathons and juries: deck builds a jury-specific, evidence-backed HTML and PDF presentation from a project repository.",
+      "category": "productivity",
+      "keywords": [
+        "presentation",
+        "deck",
+        "pitch-deck",
+        "hackathon"
+      ],
+      "homepage": "https://github.com/feza-co/FezaPlugin/tree/main/plugins/feza-sunum",
+      "license": "MIT"
     }
   ]
 }

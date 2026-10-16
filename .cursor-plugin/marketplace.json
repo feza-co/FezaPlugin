@@ -32,6 +32,11 @@
       "name": "feza-toolkit",
       "source": "feza-toolkit",
       "description": "Cross-package utilities: brief clarification interview, skill menu, lifecycle model selection, full documentation package orchestration, demo script and bilingual glossary. full-package requires all FezaPlugin packages."
+    },
+    {
+      "name": "feza-sunum",
+      "source": "feza-sunum",
+      "description": "Presentation skills for hackathons and juries: deck builds a jury-specific, evidence-backed HTML and PDF presentation from a project repository."
     }
   ]
 }
