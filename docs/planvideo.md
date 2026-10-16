@@ -6,13 +6,13 @@
 | Tarih | 2026-10-16 |
 | Geliştirileceği repo | `feza-co/FezaPlugin` (skill'in kodu burada yaşar) |
 | Çalıştığı yer | Videosu çekilecek kullanıcı reposu; Claude Code o reponun klasöründe açılır (bkz. 3.4) |
-| Paket | `feza-sunum` (yeni; `deck` skill'i ile ortak) |
+| Paket | `feza-sunum` (`deck` skill'i ile ortak; paket iskeleti `deck` ile kuruldu) |
 | Skill | `video` — `plugins/feza-sunum/skills/video/` |
 | Komut | `/video`; tam ad `feza-sunum:video` (Claude Code'da başına eğik çizgi konur) |
 | Kapasite varsayımı | 1 geliştirici, tam zamanlı (haftada ~40 saat) |
 | Süre | 9 hafta iş + 1 hafta tampon |
 
-> **Yazım notu:** Bu dokümanda tam komut adı eğik çizgisiz yazılır. `scripts/validate.py`, kayıtlı olmayan bir paketin eğik çizgili komutunu geçersiz çapraz bağlantı sayar. Paket kaydedilene kadar (görev T1.2) repodaki hiçbir Markdown dosyasında eğik çizgiyle başlayan `feza-sunum:` biçimi kullanılmaz.
+> **Yazım notu:** Bu dokümanda tam komut adı eğik çizgisiz yazılır. `scripts/validate.py`, `PACKAGES` içinde olmayan bir paketin ya da skill'in eğik çizgili komutunu geçersiz çapraz bağlantı sayar. `feza-sunum` paketi `deck` ile kaydedildi (`"feza-sunum": ["deck"]`); `video` skill'i `PACKAGES`'a eklenene kadar (görev T1.2) repodaki hiçbir Markdown dosyasında eğik çizgiyle başlayan `feza-sunum:video` biçimi kullanılmaz.
 >
 > **Terimler:** "FezaPlugin" skill'in geliştirildiği repoyu anlatır. "Video çekilen repo" videosu üretilecek kullanıcı uygulamasıdır; planın diğer yerlerinde "kullanıcı reposu" ya da "kullanıcı projesi" olarak da geçer.
 
@@ -244,22 +244,23 @@ Kullanıcının adımları:
 
 | Dosya | Değişiklik | Görev |
 |-------|------------|-------|
-| `plugins/feza-sunum/**` | Yeni paket | T1.1 |
-| `scripts/validate.py` | `PACKAGES` sözlüğüne `"feza-sunum": ["video", "deck"]` | T1.2 |
-| `.claude-plugin/marketplace.json` | `feza-sunum` girişi (`source: ./plugins/feza-sunum`, version alanı yok); `metadata.description` içindeki skill sayısı | T1.2 |
-| `.agents/plugins/marketplace.json` | `feza-sunum` girişi (`source.source: local`, `source.path`) | T1.2 |
-| `.cursor-plugin/marketplace.json` | `feza-sunum` girişi; açıklamadaki skill sayısı | T1.2 |
-| `shared/output-conventions.md` | Dosya adı tablosuna `video` satırı (`VIDEO_<proje>.md` ve teslimat klasörü); ad alanı listesine `feza-sunum` | T1.3 |
+| `plugins/feza-sunum/**` | Paket iskeleti (üç manifest, paket README) `deck` ile mevcut; `skills/video/` klasörü ve paket README'deki `video` satırları eklenir | T1.1 |
+| `scripts/validate.py` | `PACKAGES` içindeki mevcut `"feza-sunum": ["deck"]` girişine `video` eklenir: `"feza-sunum": ["video", "deck"]` (yalnız var olan skill yazılır) | T1.2 |
+| `.claude-plugin/marketplace.json` | `feza-sunum` girişi `deck` ile mevcut; giriş açıklamasına `video`, `metadata.description` içindeki skill sayısı güncellenir | T1.2 |
+| `.agents/plugins/marketplace.json` | `feza-sunum` girişi `deck` ile mevcut; değişiklik gerekmez | T1.2 |
+| `.cursor-plugin/marketplace.json` | `feza-sunum` girişi `deck` ile mevcut; giriş açıklamasına `video`, `metadata.description` içindeki skill sayısı güncellenir | T1.2 |
+| `gemini-extension.json` | `description` içindeki skill sayısı | T1.2 |
+| `shared/output-conventions.md` | Dosya adı tablosuna `video` satırı (`VIDEO_<proje>.md` ve teslimat klasörü); ad alanı listesinde `feza-sunum` ve istisna paragrafında video `deck` ile mevcut | T1.3 |
 | `shared/quality-gate.md` | Kriter seti tablosuna "feza-sunum — Video raporu" satırı (`VIDEO_` öneki) ve kriter tablosu | T1.3 |
-| `.github/workflows/sunum.yml` | Yeni iş akışı: birim testleri ve 3 OS smoke render | T1.4 |
+| `.github/workflows/sunum.yml` | İş akışı `deck` işiyle mevcut; kendi `video` işi eklenir: birim testleri ve 3 OS smoke render | T1.4 |
 | `tests/sunum/**` | Birim, entegrasyon ve uçtan uca testler; fixture uygulaması; spike betikleri. `skills/` aynasına girmez | T0.x, T1.4, T5.7, T9.4 |
 | `CHANGELOG.md` | `[Unreleased]` altına giriş | T1.2, T9.3 |
 | `README.md`, `README.tr.md` | Paket ve skill tabloları | T9.2 |
-| `docs/architecture.md`, `docs/installation.md` | Paket tablosu, kurulum komutu | T9.2 |
+| `docs/architecture.md`, `docs/installation.md` | `feza-sunum` skill sayısı ve toplam sayılar (paket satırı ve kurulum komutu `deck` ile mevcut) | T9.2 |
 | `plugins/feza-toolkit/skills/help/SKILL.md` | Menüye `video` | T9.2 |
-| `VERSION` | `2.3.0` → `2.4.0` (yeni paket MINOR artış; `sync.py` manifestleri günceller) | T9.3 |
+| `VERSION` | `deck` ile `2.4.0` yapıldı; 2.4.0 yayımlanmadıysa dokunulmaz, yayımlandıysa MINOR artış (`sync.py` manifestleri günceller) | T9.3 |
 
-`deck` ile koordinasyon: `feza-sunum` paketinin iskeletini (`plugin.json` ×3, `README.md`, marketplace girişleri, `PACKAGES`) hangi oturum önce birleştirirse o kurar; diğeri rebase eder ve yalnız kendi skill klasörünü ve tablo satırını ekler. Marketplace açıklaması iki skill'i de anar.
+`deck` ile koordinasyon: `feza-sunum` paketinin iskeletini (`plugin.json` ×3, `README.md`, marketplace girişleri, `PACKAGES` içinde `["deck"]`, `deck` işiyle `.github/workflows/sunum.yml`, `VERSION` 2.4.0) önce birleşen `deck` oturumu kurdu. Bu oturum rebase eder ve yalnız şunları ekler: `PACKAGES`'a `video` (`["video", "deck"]`), kendi skill klasörü, tablolardaki kendi satırları, kalite kapısında kendi kriter seti, `sunum.yml` içinde kendi `video` işi. Marketplace açıklaması iki skill'i de anar. `VERSION` 2.4.0 yayımlanmadıysa olduğu gibi kalır.
 
 ### 4.2 Paket ağacı
 
@@ -1335,10 +1336,10 @@ Ayrıntılı test listesi Bölüm 10'dadır.
 
 | ID | Görev ve amaç | Dosyalar | Bağımlılık | Kabul kriteri | Test |
 |----|---------------|----------|------------|---------------|------|
-| T1.1 | Paket iskeleti: üç manifest, paket README, SKILL.md iskeleti (tetikleyiciler, adımlar, en üstte kritik kurallar), `references/` başlıkları, `assets/manifest.json` | `plugins/feza-sunum/**` | T0.6 | `python scripts/sync.py` ve `--check` hatasız; kökte `skills/video/` aynası oluşur | CI `validate` işi |
-| T1.2 | FezaPlugin kaydı: `PACKAGES`, üç marketplace dosyası, CHANGELOG `[Unreleased]` | `scripts/validate.py`, `.claude-plugin/marketplace.json`, `.agents/plugins/marketplace.json`, `.cursor-plugin/marketplace.json`, `CHANGELOG.md` | T1.1 | `python scripts/validate.py` 0 hata; `deck` ile çakışma yok | CI |
-| T1.3 | Paylaşılan kurallar: çıktı adlandırma tablosuna `video`, ad alanı listesine `feza-sunum`; kalite kapısına "feza-sunum — Video raporu" kriter seti (teslimat doğrulama sonuçları %30, lisans ve rıza kayıtları %25, Bilinen Boşluklar %15, kanıt ve varsayım etiketleme %15, teslim formatı %15) | `shared/output-conventions.md`, `shared/quality-gate.md` | T1.2 | `sync.py` yeni kopyaları tüm skill'lere dağıtır; doğrulayıcı geçer | CI |
-| T1.4 | CI iş akışı: birim işi (Ubuntu, Node 22) ve smoke matrisi (ubuntu-22.04, windows-latest, macos-14); tetikler: `plugins/feza-sunum/**` ve `tests/sunum/**` değişiklikleri, gece çalışması, elle tetikleme | `.github/workflows/sunum.yml` | T1.1 | Boş testlerle üç sistemde yeşil; EffectCraft indirmesi `actions/cache` ile önbellekte | CI |
+| T1.1 | Paket iskeleti: üç manifest ve paket README `deck` ile mevcut (README'ye `video` satırları eklenir); SKILL.md iskeleti (tetikleyiciler, adımlar, en üstte kritik kurallar), `references/` başlıkları, `assets/manifest.json` | `plugins/feza-sunum/**` | T0.6 | `python scripts/sync.py` ve `--check` hatasız; kökte `skills/video/` aynası oluşur | CI `validate` işi |
+| T1.2 | FezaPlugin kaydı: paket `deck` ile kayıtlı; `PACKAGES` içindeki `"feza-sunum": ["deck"]` girişine `video` eklenir (`["video", "deck"]`); marketplace açıklamaları ve skill sayıları; CHANGELOG `[Unreleased]` | `scripts/validate.py`, `.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json`, `gemini-extension.json`, `CHANGELOG.md` | T1.1 | `python scripts/validate.py` 0 hata; `deck` ile çakışma yok | CI |
+| T1.3 | Paylaşılan kurallar: çıktı adlandırma tablosuna `video` (ad alanı listesinde `feza-sunum` mevcut); kalite kapısına "feza-sunum — Video raporu" kriter seti (teslimat doğrulama sonuçları %30, lisans ve rıza kayıtları %25, Bilinen Boşluklar %15, kanıt ve varsayım etiketleme %15, teslim formatı %15) | `shared/output-conventions.md`, `shared/quality-gate.md` | T1.2 | `sync.py` yeni kopyaları tüm skill'lere dağıtır; doğrulayıcı geçer | CI |
+| T1.4 | CI iş akışı: `deck` işini içeren mevcut `sunum.yml` dosyasına `video` işi eklenir: birim işi (Ubuntu, Node 22) ve smoke matrisi (ubuntu-22.04, windows-latest, macos-14); tetikler: `plugins/feza-sunum/**` ve `tests/sunum/**` değişiklikleri ile elle tetikleme mevcut, gece çalışması eklenir | `.github/workflows/sunum.yml` | T1.1 | Boş testlerle üç sistemde yeşil; EffectCraft indirmesi `actions/cache` ile önbellekte | CI |
 | T1.5 | Giriş noktası ve çekirdek: alt komut yönlendirme, argüman ayrıştırma, işletim sistemine göre yollar, `run.json` durum makinesi ve kilit | `scripts/video.mjs`, `args.mjs`, `paths.mjs`, `run-state.mjs` | T1.1 | Bilinmeyen bayrakta çıkış 2 ve geçerli bayrak listesi; yarım yazım nihai adı almaz; `--resume` tamamlanmış aşamayı atlar; 2 saatten eski kilit bayat sayılır | ≥ 20 durumlu argüman tablosu; 3 OS yol testi; durum makinesi testleri |
 | T1.6 | Şema doğrulayıcı ve 10 şema; örnek sözleşmeler | `scripts/schema.mjs`, `assets/schemas/*.json`, `tests/sunum/unit/fixtures/contracts/` | T1.5 | Her şema için 1 geçerli ve ≥ 3 geçersiz örnek doğru sınıflanır | Birim |
 | T1.7 | Bağımlılık denetimi ve kurulum: zorunlu satırlar, önbelleğe kurulum, SHA256 doğrulama, `FEZA_SUNUM_NO_INSTALL` | `scripts/doctor.mjs`, `scripts/deps.mjs` | T1.5 | Temiz makinede eksikler listelenir (çıkış 1); `deps --install all` sonrası çıkış 0; özet uyuşmazlığında kurulum reddedilir; önbellek boyutu ölçülüp README'ye yazılır | 3 OS smoke; özet uyuşmazlığı birim testi |
@@ -1466,7 +1467,7 @@ Estetik tur kuralları:
 |----|---------------|----------|------------|---------------|------|
 | T9.1 | Paketleme: teslimat klasörü; `file.collectFiles`; `relink.mjs`; 7.2'deki teslimat doğrulaması; `LICENSES.md` (EffectCraft, Chatterbox ve PerTh filigranı, kullanıldıysa Drama 3 FACL ve "Built with Fish Audio", müzik ve efekt CC0 kayıtları, OFL fontlar, referans ses rıza kaydı kimliği, yedekte HyperFrames Apache-2.0 ve NOTICE); `VIDEO_<proje>.md` raporu (sade format üst bilgisi, estetik turda yapılan değişiklikler, yönetmen notu ve "Bilinen Boşluklar") | `scripts/package.mjs`, `scripts/relink.mjs` | T7.1, T8.4 | Teslimat klasörü başka bir sisteme taşındığında `.ecproj` eksiksiz açılır; rapor `feza-sunum` kriter setinden geçer | 3 OS smoke (taşıma testi) |
 | T9.2 | Dokümantasyon: paket README, `references/` içerikleri, FezaPlugin README/README.tr/architecture/installation ve `help` skill'i | İlgili dosyalar | T9.1 | CI markdown işi yeşil; `help` menüsünde `video` var | CI |
-| T9.3 | Sürüm 2.4.0: `VERSION`, `sync.py`, CHANGELOG; `claude plugin validate plugins/feza-sunum --strict` ve marketplace kökü için ayrı ayrı doğrulama | `VERSION`, `CHANGELOG.md` | T9.2 | Tüm doğrulamalar 0 hata; temiz bir makinede `/plugin install feza-sunum@feza` sonrası `/video` çalışır | Elle kurulum testi |
+| T9.3 | Sürüm: `VERSION` `deck` ile 2.4.0 yapıldı; 2.4.0 yayımlanmadıysa dokunulmaz, yayımlandıysa MINOR artış; `sync.py`, CHANGELOG; `claude plugin validate plugins/feza-sunum --strict` ve marketplace kökü için ayrı ayrı doğrulama | `VERSION`, `CHANGELOG.md` | T9.2 | Tüm doğrulamalar 0 hata; temiz bir makinede `/plugin install feza-sunum@feza` sonrası `/video` çalışır | Elle kurulum testi |
 | T9.4 | Uçtan uca koşu: 6 repo × 2 stil, TR ve EN dengeli dağılım; 3 kenar repo; metrikler; hataların düzeltilmesi; stil kalibrasyon paneli (8.6) | `tests/sunum/e2e/run.mjs`, `tests/sunum/e2e/repos.json`, `tests/sunum/e2e/REPORT.md` | T8.4, T8.5, T9.1 | 11.4'teki eşikler | Uçtan uca |
 
 ## 10. EffectCraft spike (Hafta 1)
@@ -1652,7 +1653,7 @@ Bu kararlar sizindir. Her birinin varsayılanı var; karar gelene kadar plan var
 | 4 | Teslimat klasörünün adı ve yeri | (a) Proje kökünde `video-<proje>-<tarih>/`; (b) `.feza/sunum/out/` altında | (a) | Hafta 6 |
 | 5 | EffectCraft'ın yeni sürümü (v0.10.0 sonrası düzeltmelerle) çıkınca ne yapılsın? | (a) Spike testleri geçerse hemen yükselt; (b) MVP sonuna kadar 0.10.0'da kal | (a) | Hafta 1 sonu |
 | 6 | Codex, Cursor ve Gemini CLI'da test yapılsın mı? | (a) MVP'de yalnız Claude Code; (b) her birinde bir smoke | (a) | Hafta 9 |
-| 7 | 2.4.0 ne zaman yayımlansın; `feza-sunum` iskeletini `deck` oturumu mu kursun? | — | İskeleti önce birleşen kurar; yayın Hafta 9 | Hafta 2 |
+| 7 | 2.4.0 ne zaman yayımlansın; `feza-sunum` iskeletini `deck` oturumu mu kursun? | — | İskeleti önce birleşen kurar (`deck` kurdu); yayın Hafta 9 | Hafta 2 |
 | 8 | Uçtan uca test videoları paylaşılacak mı? (AGPL repolar dahil) | (a) Hayır, yalnız ekip içi; (b) yalnız MIT repolarınkiler | (a) | Hafta 8 |
 | 9 | MVP sonrası öncelik sırası | 9:16 türevleri; kalan 5 stil; ElevenLabs; ACE-Step; EffectCraft bridge ile canlı ince ayar | 9:16, sonra `energetic` ve `kinetic` | Hafta 9 |
 | 10 | Video çekilen repoya `.feza/` için `.gitignore` satırı eklenmeli mi? | (a) Her çalıştırmada sor; (b) hiç dokunma, raporda öner | (a) | Hafta 7 |
