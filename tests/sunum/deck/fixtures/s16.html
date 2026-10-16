@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>S16 örneği: alt metinsiz görsel</title>
+<!--
+  Test fixture'ı (verify-deck.mjs): yalnız S16'yı düşürür. data: URI görselde alt niteliği
+  yok; axe-core image-alt kuralı critical ihlal verir.
+-->
+<style>
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#ffffff}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:#1d2733}
+p,h1{margin:0}
+.slide{position:relative;width:1920px;height:1080px;padding:96px 120px 0;background:#ffffff;border-left:12px solid #ff671e;display:flex;flex-direction:column;align-items:flex-start}
+.kicker{font-size:36px;font-weight:700;letter-spacing:.1em;line-height:1.2;color:#cd4b00}
+.h1{margin-top:24px;font-size:72px;font-weight:700;line-height:1.15;max-width:1500px}
+.gorsel{display:block;margin-top:48px;width:640px;height:360px}
+.foot{position:absolute;right:120px;bottom:48px;font-size:36px;line-height:1.2;color:#5a6878}
+aside.notes{display:none}
+</style>
+</head>
+<body>
+<main>
+<section class="slide">
+  <p class="kicker" data-rol="etiket">ALT METİN</p>
+  <h1 class="h1">Görselin açıklaması yok</h1>
+  <img class="gorsel" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%229%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23e3e7ec%22%2F%3E%3C%2Fsvg%3E" width="640" height="360">
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>1</p>
+</section>
+</main>
+</body>
+</html>

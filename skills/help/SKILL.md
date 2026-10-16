@@ -9,7 +9,7 @@ description: >
 
 # FezaPlugin Help
 
-FezaPlugin'de mevcut 40 skill'i, 5 paket altında kategorize biçimde sunar.
+FezaPlugin'de mevcut 41 skill'i, 6 paket altında kategorize biçimde sunar.
 
 ## Ne zaman tetiklenir
 - "feza ne yapabilir / ne yapıyor"
@@ -22,9 +22,9 @@ FezaPlugin'de mevcut 40 skill'i, 5 paket altında kategorize biçimde sunar.
 3. Tek cümlelik adım önerisiyle bitir.
 
 ## Paketler
-FezaPlugin 5 bağımsız pakettir. Her paket kendi ad alanıyla çağrılır; `full-package` gibi paketler arası çalışan skill'ler için ilgili diğer paketlerin de kurulu olması gerekir.
+FezaPlugin 6 bağımsız pakettir. Her paket kendi ad alanıyla çağrılır; `full-package` gibi paketler arası çalışan skill'ler için ilgili diğer paketlerin de kurulu olması gerekir.
 
-> **Not:** `/feza-toolkit:full-package` diğer paketlerin skill'lerini çağırır; tam paket üretimi için beş paketin tamamını kurun (`feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit`).
+> **Not:** `/feza-toolkit:full-package` diğer doküman paketlerinin skill'lerini çağırır; tam paket üretimi için beş doküman paketinin tamamını kurun (`feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit`); `feza-sunum` gerekmez.
 
 | Paket | Skill sayısı | Alan |
 |-------|--------------|------|
@@ -33,8 +33,9 @@ FezaPlugin 5 bağımsız pakettir. Her paket kendi ad alanıyla çağrılır; `f
 | `feza-hci` | 9 | İnsan-bilgisayar etkileşimi / UX, arayüz tasarımı ve kodlaması |
 | `feza-sqa` | 7 | Yazılım kalite güvencesi |
 | `feza-toolkit` | 6 | Yardımcı araçlar ve orkestrasyon |
+| `feza-sunum` | 1 | Hackathon ve jüri sunumu |
 
-## Mevcut Skill Tablosu (40 skill / 5 paket)
+## Mevcut Skill Tablosu (41 skill / 6 paket)
 
 > Her doküman üretiminde kalite kapısı (`references/quality-gate.md`) otomatik çalışır; çıktılar `references/output-conventions.md` uyarınca kapak, özet, içindekiler ve kaynakça ile teslim formatında üretilir.
 
@@ -102,6 +103,11 @@ FezaPlugin 5 bağımsız pakettir. Her paket kendi ad alanıyla çağrılır; `f
 | `/feza-sqa:traceability-matrix` | Çift yönlü izlenebilirlik matrisi (Need → Req → Design → Code → Test → Defect). | ISO/IEC/IEEE 29148 |
 | `/feza-sqa:change-control` | Change Request formu + CCB akışı + etki analizi şablonu. | ISO/IEC/IEEE 12207 §6.3.5, ISO 10007 |
 | `/feza-sqa:defect-report` | Defect raporu şablonu: severity/priority, yaşam döngüsü. | IEEE 1044, ISTQB sözlüğü |
+
+### feza-sunum — Sunum
+| Komut | Ne yapar | Dayanak |
+|-------|----------|---------|
+| `/feza-sunum:deck` | Proje reposundan jüriye özel, her rakamı kanıtlı sunum üretir: tek dosya HTML + PDF (`SUNUM_<proje>.html`, `SUNUM_<proje>.pdf`) ve kanıt defteri (`SUNUM_KANIT_<proje>.md`). Tarzı jüriden türetir, S1–S16 eşikleriyle doğrular. | Assertion-evidence (Garner & Alley 2013), WCAG 2.2 |
 
 ## Yakında
 - Ek paketler: mimari ve DevOps odaklı skill'ler (yol haritasında; tarih verilmedi).

@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sunum şablonu · deck bileşenleri</title>
+<!--
+  deck bileşen şablonu: dokuz örnek sayfa ve sayfaları kuran sınıflar.
+
+  Renk token'ları (:root satırı) şu komutun çıktısıdır; marka rengi değişince satır aynı
+  komutla yeniden üretilir, başka hiçbir renk elle yazılmaz:
+      node scripts/palette.mjs --brand #ff671e --css
+  Bileşenler (sınıflar, data-rol, data-kanit, data-rakam-muaf) references/components.md
+  içinde anlatılır. Örnek rakamlar references/ornek-kanit.md defterindeki K1–K6 kayıtlarına
+  bağlıdır. Örnek metinler kurgusaldır (yemekhane için günlük talep tahmini).
+
+  Sabit kurallar:
+  - Tuval 1920 × 1080 CSS px; her sayfa bir .slide; @page{size:1920px 1080px;margin:0}.
+  - Sol şerit .slide üzerinde border-left ile çizilir; sayfaya ::before örtüsü konmaz.
+  - Yazı boyutları: .h1 ≥ 72 px ve ≤ 2 satır; gövde ≥ 48 px; data-rol (etiket, dipnot,
+    altbilgi) ve grafik <text> ≥ 36 px. Üst etiket kaynakta büyük harfle yazılır; CSS harf
+    dönüşümü kullanılmaz.
+  - Her rakam data-kanit="K…" taşıyan bir öğenin içindedir ve yanında köken etiketi (.ev)
+    bulunur. Altbilgide yalnız sayfa numarası vardır (data-rakam-muaf).
+  - Grafik yazısı gerçek <text> öğesidir; svg genişliği ve yüksekliği viewBox ile aynı
+    tutulur (ölçek 1). Veri serisi zeminde ≥ 3:1 olan token'la çizilir (vurgulanan seri
+    --vurgu-metin, karşılaştırma serisi --metin-ikincil); --vurgu-dekor yalnız süs, şerit
+    ve oklar içindir. Görseller data: URI olarak gömülür.
+  - Durum yalnız renkle verilmez: dolu rozet görünür bir ✓ işareti de taşır.
+  - Konuşma notu ve çıkarılan ayrıntı her sayfanın aside.notes öğesindedir (gizli).
+-->
+<style>
+@page{size:1920px 1080px;margin:0}
+:root{--zemin:#ffffff;--metin:#1d2733;--metin-ikincil:#5a6878;--vurgu-dekor:#ff671e;--vurgu-metin:#cd4b00;--vurgu-zemin:#fff2ed;--vurgu-uzeri:#ffffff;--cizgi:#e3e7ec}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--zemin)}
+body{font-family:"Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;font-size:48px;line-height:1.25;color:var(--metin);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,p,ul,figure,table{margin:0;padding:0}
+ul{list-style:none}
+b{font-weight:700}
+
+/* Sayfa iskeleti */
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;display:flex;flex-direction:column;padding:56px 104px 104px 108px;background:var(--zemin);border-left:12px solid var(--vurgu-dekor);break-inside:avoid}
+.slide+.slide{break-before:page}
+.ust{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.kicker{font-size:36px;font-weight:700;letter-spacing:.1em;line-height:1.2;color:var(--vurgu-metin)}
+.h1{margin-top:16px;max-width:1560px;font-size:72px;font-weight:700;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.vurgu{color:var(--vurgu-metin)}
+.alt{margin-top:28px;max-width:1240px;font-size:48px;line-height:1.25;text-wrap:balance}
+.icerik{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:48px;margin-top:40px}
+.foot{position:absolute;left:108px;bottom:24px;font-size:36px;font-weight:700;line-height:44px;letter-spacing:.06em;color:var(--metin)}
+aside.notes{display:none}
+
+/* Ortak parçalar */
+.etiket{font-size:36px;font-weight:700;letter-spacing:.08em;line-height:1.2;color:var(--metin-ikincil)}
+.ev{margin-top:12px;font-size:36px;line-height:1.3;color:var(--metin-ikincil);text-wrap:balance}
+.cizgi-kisa{width:80px;height:6px;margin:24px 0 18px;background:var(--vurgu-dekor)}
+.band-zemin,.band-vurgu{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:32px;row-gap:4px;padding:28px 40px;font-size:48px;line-height:1.25}
+.band-zemin{background:var(--vurgu-zemin);border-left:8px solid var(--vurgu-dekor)}
+.band-vurgu{background:var(--vurgu-metin);color:var(--vurgu-uzeri);font-weight:700}
+.band-zemin .ev{margin-top:0}
+
+/* SVG renkleri (token'lardan) */
+svg .s-dekor{stroke:var(--vurgu-dekor)}
+svg .s-vurgu{stroke:var(--vurgu-metin)}
+svg .s-metin{stroke:var(--metin)}
+svg .s-ikincil{stroke:var(--metin-ikincil)}
+svg .s-cizgi{stroke:var(--cizgi)}
+svg .f-dekor{fill:var(--vurgu-dekor)}
+svg .f-vurgu{fill:var(--vurgu-metin)}
+svg .f-metin{fill:var(--metin)}
+svg .f-ikincil{fill:var(--metin-ikincil)}
+svg .f-zemin{fill:var(--zemin)}
+svg .f-vzemin{fill:var(--vurgu-zemin)}
+.ikon{fill:none;stroke:var(--metin);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+
+/* Kapak ve kapanış motifi */
+.motif{position:absolute;display:block;overflow:visible}
+.kapak-govde{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.kapak .h1{margin-top:0;max-width:1500px;font-size:88px}
+.kapak-satir{display:flex;align-items:center;justify-content:space-between;gap:80px;margin-top:40px}
+.kapak .alt{margin-top:0;max-width:920px}
+.kapak .motif{position:static;flex:0 0 640px;width:640px;height:251px}
+.kapak-alt .cizgi-kisa{margin:0 0 20px}
+.kunye{font-size:36px;font-weight:700;line-height:1.3;color:var(--vurgu-metin)}
+.kapanis .kicker,.kapanis .h1{max-width:1200px}
+.kapanis .motif{right:104px;top:64px;width:360px;height:142px}
+
+/* Rakam kutuları */
+.statlar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.statlar.iki{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{min-width:0;padding:0 40px;border-left:2px solid var(--cizgi)}
+.stat:first-child{padding-left:0;border-left:0}
+.bignum{font-size:128px;font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--vurgu-metin);white-space:nowrap}
+.bignum small{margin-left:12px;font-size:56px;letter-spacing:0}
+.stat-metin{font-size:48px;line-height:1.2;text-wrap:balance}
+
+/* İki kart */
+.kartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.kart{min-width:0;padding:32px 40px 36px 48px;background:var(--zemin);border:2px solid var(--cizgi);border-radius:16px;box-shadow:inset 8px 0 0 var(--vurgu-dekor)}
+.kart-ust{display:flex;align-items:center;gap:24px;margin-bottom:20px}
+.kart-ust svg{flex:0 0 88px;width:88px;height:88px}
+.kart p{font-size:48px;line-height:1.2;text-wrap:balance}
+.kart .sonuc{margin-top:12px;font-weight:700;color:var(--vurgu-metin)}
+
+/* Grafik */
+.grafik svg{display:block}
+.grafik text{font-size:38px;fill:var(--metin)}
+.grafik .t-ikincil{fill:var(--metin-ikincil)}
+.grafik .t-seri{font-size:40px;font-weight:700}
+.grafik .t-vurgu{fill:var(--vurgu-metin);font-weight:700}
+
+/* Üç adım */
+.adimlar{display:flex;align-items:stretch}
+.adim{flex:1 1 0;min-width:0;padding:32px 36px 36px;background:var(--zemin);border:2px solid var(--cizgi);border-radius:16px}
+.adim svg{display:block;width:88px;height:88px;margin-bottom:16px}
+.adim-ad{font-size:56px;font-weight:700;line-height:1.1;letter-spacing:.02em;color:var(--vurgu-metin);margin-bottom:12px}
+.adim p{font-size:48px;line-height:1.2;text-wrap:balance}
+.ok{flex:0 0 72px;display:flex;align-items:center;justify-content:center}
+.ok svg{width:56px;height:36px}
+
+/* Açıklamalı ekran */
+.ekran-duzen{display:grid;grid-template-columns:minmax(0,1fr) 764px;gap:72px;align-items:center}
+.aciklamalar{display:flex;flex-direction:column;gap:32px}
+.aciklama{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:24px;align-items:start}
+.isaret{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--vurgu-metin);color:var(--vurgu-uzeri);font-size:36px;font-weight:700;line-height:1}
+.aciklama .isaret{margin-top:2px}
+.aciklama p{font-size:48px;line-height:1.2;text-wrap:balance}
+.aciklama .baslik{font-weight:700}
+.karar{font-size:48px;font-weight:700;line-height:1.2;padding-left:28px;border-left:6px solid var(--vurgu-dekor)}
+.ekran{position:relative}
+.ekran img{display:block;box-sizing:content-box;width:760px;height:520px;border:2px solid var(--cizgi);border-radius:12px;box-shadow:0 14px 36px color-mix(in srgb, var(--metin) 13%, transparent)}
+.ekran .isaret{position:absolute;left:-28px}
+.cap{margin-top:16px;font-size:36px;line-height:1.3;color:var(--metin-ikincil)}
+
+/* Tablo (2 sütun, ≤ 4 satır): karşılaştırma sayfası ve sınırlar sayfası */
+.tablo{width:100%;border-collapse:collapse;table-layout:fixed}
+.tablo th{padding:0 36px 14px;font-size:36px;font-weight:700;letter-spacing:.06em;line-height:1.2;text-align:left;color:var(--metin-ikincil)}
+.tablo td{padding:28px 36px;font-size:48px;line-height:1.2;text-wrap:balance;border-top:2px solid var(--cizgi);vertical-align:middle}
+.tablo .biz{border-left:8px solid var(--vurgu-dekor)}
+.tablo th.biz{color:var(--vurgu-metin)}
+.tablo td.biz{background:var(--vurgu-zemin)}
+
+/* Rozetler ("neden biz" ilerlemesi). Negatif dikey pay, satırı üst etiket yüksekliğinde
+   tutar; bu sayfada da başlık diğer sayfalardaki yerinde başlar. */
+.rozetler{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px;margin:-11px 0}
+.rozet{display:flex;align-items:center;height:64px;padding:0 28px;border:2px solid var(--cizgi);border-radius:32px;font-size:36px;font-weight:600;line-height:1;color:var(--metin-ikincil);background:var(--zemin)}
+.rozet.on{background:var(--vurgu-metin);border-color:var(--vurgu-metin);color:var(--vurgu-uzeri);font-weight:700}
+</style>
+</head>
+<body>
+<main>
+
+<!-- 1 · Kapak: iddia + motif -->
+<section class="slide kapak" aria-labelledby="s1-baslik">
+  <p class="kicker" data-rol="etiket">YEMEKHANE İÇİN TALEP TAHMİNİ</p>
+  <div class="kapak-govde">
+    <h1 class="h1" id="s1-baslik">Artan yemeği daha pişmeden önleriz</h1>
+    <div class="kapak-satir">
+      <p class="alt">Mutfağa her sabah menü başına tabak sayısı veren tahmin aracı</p>
+      <svg class="motif" viewBox="0 0 560 220" aria-hidden="true" focusable="false">
+        <rect class="f-dekor" x="20" y="40" width="52" height="160" rx="6"/>
+        <rect class="f-dekor" x="96" y="80" width="52" height="120" rx="6"/>
+        <rect class="f-dekor" x="172" y="120" width="52" height="80" rx="6"/>
+        <rect class="f-vurgu" x="248" y="160" width="52" height="40" rx="6"/>
+        <circle class="f-zemin s-ikincil" cx="436" cy="110" r="96" stroke-width="6"/>
+        <circle class="f-zemin s-ikincil" cx="436" cy="110" r="60" stroke-width="4"/>
+      </svg>
+    </div>
+  </div>
+  <div class="kapak-alt">
+    <div class="cizgi-kisa" aria-hidden="true"></div>
+    <p class="kunye" data-rol="etiket">Kapanışta canlı demo</p>
+  </div>
+  <aside class="notes" hidden>Açılış iddiası tek cümle: artan yemeği daha pişmeden önleriz. Çıkarılan: ekip adı ve kurum adı (kapakta yalnız iddia ve konu motifi). Motif azalan artığı ve tabağı gösterir; kapanışta tekrar edilir.</aside>
+</section>
+
+<!-- 2 · Rakam kutuları -->
+<section class="slide" aria-labelledby="s2-baslik">
+  <p class="kicker" data-rol="etiket">SORUNUN BOYUTU</p>
+  <h2 class="h1" id="s2-baslik">Pişen yemeğin bir kısmı tabağa hiç girmiyor</h2>
+  <div class="icerik">
+    <div class="statlar iki">
+      <div class="stat" data-kanit="K6">
+        <p class="bignum">%21</p>
+        <div class="cizgi-kisa" aria-hidden="true"></div>
+        <p class="stat-metin">üretimin servis edilmeden atılan payı</p>
+        <p class="ev" data-rol="dipnot" data-rakam-muaf>Kaynak: Örnek Kurum atık raporu s. 18, 2026-03-31</p>
+      </div>
+      <div class="stat" data-kanit="K5">
+        <p class="bignum">≈40<small>kg</small></p>
+        <div class="cizgi-kisa" aria-hidden="true"></div>
+        <p class="stat-metin">mutfak başına günde atılan yemek</p>
+        <p class="ev" data-rol="dipnot">▸ kaba tahmin</p>
+      </div>
+    </div>
+    <p class="band-zemin"><b>Mutfak, yarının sayısını bilmeden pişiriyor</b></p>
+  </div>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>02</p>
+  <aside class="notes" hidden>Açılış jürinin kendi rakamıyla yapılır: %21 kurumun atık raporundan (s. 18). Günlük atık bir kaba tahmindir; mutfak ekibiyle görüşmeye dayanır ve pilotta tartımla ölçülecektir.</aside>
+</section>
+
+<!-- 3 · İki kart -->
+<section class="slide" aria-labelledby="s3-baslik">
+  <p class="kicker" data-rol="etiket">PROBLEM</p>
+  <h2 class="h1" id="s3-baslik">Talep her gün değişiyor, pişen sayı değişmiyor</h2>
+  <div class="icerik">
+    <div class="kartlar">
+      <div class="kart">
+        <div class="kart-ust">
+          <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="ikon" d="M14 68 A34 34 0 0 1 82 68"/><path class="ikon" d="M48 68 L26 50"/><circle class="f-metin" cx="48" cy="68" r="6"/></svg>
+          <p class="etiket" data-rol="etiket">SAKİN GÜN</p>
+        </div>
+        <p>Sınav haftasında salon yarı boş</p>
+        <p class="sonuc">Fazla yemek çöpe gider</p>
+      </div>
+      <div class="kart">
+        <div class="kart-ust">
+          <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="ikon" d="M14 68 A34 34 0 0 1 82 68"/><path class="ikon s-vurgu" d="M48 68 L70 50"/><circle class="f-vurgu" cx="48" cy="68" r="6"/></svg>
+          <p class="etiket" data-rol="etiket">YOĞUN GÜN</p>
+        </div>
+        <p>Yağmurda herkes içeride yer</p>
+        <p class="sonuc">Yemek erken biter, sıra uzar</p>
+      </div>
+    </div>
+    <p class="band-zemin">Gereken: güne göre değişen bir sayı</p>
+  </div>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>03</p>
+  <aside class="notes" hidden>Somut senaryo: sınav haftasında salon yarı boşken her günkü sayı pişer ve artar; yağmurlu günde herkes kampüste kalır ve yemek erken biter. Çıkarılan: iki günün tabak sayıları (kanıt dosyasında).</aside>
+</section>
+
+<!-- 4 · Grafik (satır içi SVG, gerçek <text>) -->
+<section class="slide" aria-labelledby="s4-baslik">
+  <p class="kicker" data-rol="etiket">ÇÖZÜMÜN ÖZÜ</p>
+  <h2 class="h1" id="s4-baslik">Tahminle pişirilseydi artan yemek <span class="vurgu" data-kanit="K2">%48</span> azalırdı</h2>
+  <div class="icerik">
+    <figure class="grafik" data-kanit="K2">
+      <svg width="1696" height="520" viewBox="0 0 1696 520" role="img" aria-labelledby="g4-ad">
+        <title id="g4-ad">Gün başına artan tabak, geçen dönemin beş haftalık verisiyle geriye dönük test (gün ortalaması). Sabit sayıyla: pazartesi 280, salı 190, çarşamba 230, perşembe 160, cuma 290. Tahminle: 130, 110, 120, 88, 150. Haftalık toplam 1.150 tabaktan 598 tabağa iner, %48 az.</title>
+        <line class="s-cizgi" x1="160" y1="80" x2="1300" y2="80" stroke-width="2"/>
+        <line class="s-cizgi" x1="160" y1="200" x2="1300" y2="200" stroke-width="2"/>
+        <line class="s-cizgi" x1="160" y1="320" x2="1300" y2="320" stroke-width="2"/>
+        <rect class="f-ikincil" x="190" y="104" width="80" height="336"/>
+        <rect class="f-vurgu" x="278" y="284" width="80" height="156"/>
+        <rect class="f-ikincil" x="418" y="212" width="80" height="228"/>
+        <rect class="f-vurgu" x="506" y="308" width="80" height="132"/>
+        <rect class="f-ikincil" x="646" y="164" width="80" height="276"/>
+        <rect class="f-vurgu" x="734" y="296" width="80" height="144"/>
+        <rect class="f-ikincil" x="874" y="248" width="80" height="192"/>
+        <rect class="f-vurgu" x="962" y="334.4" width="80" height="105.6"/>
+        <rect class="f-ikincil" x="1102" y="92" width="80" height="348"/>
+        <rect class="f-vurgu" x="1190" y="260" width="80" height="180"/>
+        <line class="s-ikincil" x1="160" y1="440" x2="1300" y2="440" stroke-width="3"/>
+        <line class="s-ikincil" x1="1182" y1="92" x2="1290" y2="92" stroke-width="2"/>
+        <line class="s-vurgu" x1="1270" y1="260" x2="1290" y2="260" stroke-width="2"/>
+        <text class="t-ikincil" x="0" y="40">artan tabak</text>
+        <text class="t-ikincil" x="130" y="93" text-anchor="end">300</text>
+        <text class="t-ikincil" x="130" y="213" text-anchor="end">200</text>
+        <text class="t-ikincil" x="130" y="333" text-anchor="end">100</text>
+        <text class="t-ikincil" x="130" y="453" text-anchor="end">0</text>
+        <text class="t-seri t-ikincil" x="1302" y="106">Sabit sayı</text>
+        <text class="t-seri t-vurgu" x="1302" y="274">Tahminle</text>
+        <text x="274" y="496" text-anchor="middle">Pzt</text>
+        <text x="502" y="496" text-anchor="middle">Sal</text>
+        <text x="730" y="496" text-anchor="middle">Çar</text>
+        <text x="958" y="496" text-anchor="middle">Per</text>
+        <text x="1186" y="496" text-anchor="middle">Cum</text>
+      </svg>
+      <figcaption class="ev" data-rol="dipnot">▸ test senaryomuzda</figcaption>
+    </figure>
+  </div>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>04</p>
+  <aside class="notes" hidden>Tek mesaj: geçen dönemin verisiyle yapılan geriye dönük testte, tahminle pişirilseydi artan yemek yarıya yakın azalırdı. Gri sütun bugünkü sabit sayı, turuncu sütun tahmin; çubuklar sıfırdan başlar. Çıkarılan: modelin ayrıntısı ve hafta hafta sonuçlar; değer tek bir geriye dönük testtendir (K2).</aside>
+</section>
+
+<!-- 5 · Üç adım -->
+<section class="slide" aria-labelledby="s5-baslik">
+  <p class="kicker" data-rol="etiket">NASIL ÇALIŞIR</p>
+  <h2 class="h1" id="s5-baslik">Veriyi toplar, sayıyı kestirir, sabah bildirir</h2>
+  <div class="icerik">
+    <div class="adimlar">
+      <div class="adim">
+        <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect class="ikon" x="12" y="20" width="72" height="64" rx="6"/><line class="ikon" x1="12" y1="38" x2="84" y2="38"/><line class="ikon" x1="30" y1="12" x2="30" y2="26"/><line class="ikon" x1="66" y1="12" x2="66" y2="26"/><rect class="ikon s-vurgu" x="52" y="52" width="18" height="16" rx="2"/></svg>
+        <h3 class="adim-ad">TOPLAR</h3>
+        <p>Menü, takvim ve hava verisi</p>
+      </div>
+      <div class="ok" aria-hidden="true"><svg viewBox="0 0 64 40" focusable="false"><line class="s-dekor" x1="4" y1="20" x2="44" y2="20" stroke-width="8"/><polygon class="f-dekor" points="40,4 62,20 40,36"/></svg></div>
+      <div class="adim">
+        <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="ikon" d="M12 14 V82 H86"/><polyline class="ikon s-vurgu" points="22,70 38,64 52,66 66,46 82,30"/></svg>
+        <h3 class="adim-ad">KESTİRİR</h3>
+        <p>Menü başına tabak ve aralık</p>
+      </div>
+      <div class="ok" aria-hidden="true"><svg viewBox="0 0 64 40" focusable="false"><line class="s-dekor" x1="4" y1="20" x2="44" y2="20" stroke-width="8"/><polygon class="f-dekor" points="40,4 62,20 40,36"/></svg></div>
+      <div class="adim">
+        <svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="ikon" d="M12 18 H84 V62 H46 L28 80 V62 H12 Z"/><line class="ikon s-vurgu" x1="26" y1="34" x2="70" y2="34"/><line class="ikon" x1="26" y1="47" x2="56" y2="47"/></svg>
+        <h3 class="adim-ad">BİLDİRİR</h3>
+        <p>Sabah mutfak ekranına düşer</p>
+      </div>
+    </div>
+    <div class="band-zemin" data-kanit="K1">
+      <p>Bir haftalık tahmin 0,4 sn'de hazır</p>
+      <p class="ev" data-rol="dipnot">▸ ölçüm · 2026-10-09</p>
+    </div>
+  </div>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>05</p>
+  <aside class="notes" hidden>Üç adım soldan sağa okunur. Tahmin her akşam yeniden hesaplanır; aşçıbaşı sabah sayıyı onaylar ya da düzeltir. Çıkarılan: veri kaynaklarının listesi ve modelin yeniden eğitim takvimi. Süre 20 tekrarın ortancasıdır (K1).</aside>
+</section>
+
+<!-- 6 · Açıklamalı ekran -->
+<section class="slide" aria-labelledby="s6-baslik">
+  <p class="kicker" data-rol="etiket">MUTFAK NE GÖRÜR</p>
+  <h2 class="h1" id="s6-baslik">Sabah ekranı kaç tabak pişeceğini söyler</h2>
+  <div class="icerik">
+    <div class="ekran-duzen">
+      <ul class="aciklamalar">
+        <li class="aciklama"><p class="isaret" data-rol="etiket">A</p><div><p class="baslik">Tahmin</p><p>Menü başına tabak sayısı</p></div></li>
+        <li class="aciklama"><p class="isaret" data-rol="etiket">B</p><div><p class="baslik">Aralık</p><p>Düşük ve yüksek sınır</p></div></li>
+        <li class="aciklama"><p class="isaret" data-rol="etiket">C</p><div><p class="baslik">Etkenler</p><p>Takvim ve hava etkisi</p></div></li>
+        <li><p class="karar">Son sayıyı aşçıbaşı onaylar</p></li>
+      </ul>
+      <figure class="ekran">
+        <img src="data:image/png;base64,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" width="760" height="520" alt="Mutfak ekranı örneği: yarının tabak tahmini ve menülere dağılımı, düşük ve yüksek sınır, etkenler; altta planı onaylama ve sayıyı düzeltme düğmeleri.">
+        <p class="isaret" data-rol="etiket" aria-hidden="true" style="top:91px">A</p>
+        <p class="isaret" data-rol="etiket" aria-hidden="true" style="top:242px">B</p>
+        <p class="isaret" data-rol="etiket" aria-hidden="true" style="top:362px">C</p>
+        <figcaption class="cap" data-rol="dipnot">Arayüzden görüntü · örnek veri</figcaption>
+      </figure>
+    </div>
+  </div>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>06</p>
+  <aside class="notes" hidden>Harfler soldaki açıklamayı ekrandaki alanla eşler. Görüntü örnek veriyle alınmıştır; kişisel veri yoktur. Çıkarılan: düzeltilen sayının ertesi günün tahminine nasıl döndüğü ve iz kaydı.</aside>
+</section>
+
+<!-- 7 · Karşılaştırma tablosu -->
+<section class="slide" aria-labelledby="s7-baslik">
+  <p class="kicker" data-rol="etiket">BUGÜN VE FARKIMIZ</p>
+  <h2 class="h1" id="s7-baslik">Mutfağın deneyimine sınanmış bir sayı ekleriz</h2>
+  <div class="icerik">
+    <table class="tablo">
+      <thead data-rol="etiket"><tr><th scope="col">BUGÜN</th><th scope="col" class="biz">BİZİMLE</th></tr></thead>
+      <tbody>
+        <tr><td><b>Sabit liste:</b> her gün aynı</td><td class="biz">Güne göre <b>değişen</b> sayı</td></tr>
+        <tr><td><b>Sezgi:</b> deneyime dayalı</td><td class="biz">Geçmiş veriyle <b>sınanmış</b></td></tr>
+        <tr><td><b>Artık sayımı:</b> ay sonunda</td><td class="biz">Artık <b>her gün</b> kayda geçer</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>07</p>
+  <aside class="notes" hidden>Tablo en çok dört satır ve iki sütundur; sağ sütun bizim katkımızdır. Çıkarılan: aşçıbaşının sezgisinin güçlü yanı (özel günleri bilir) ve artık tartımının nasıl yapıldığı.</aside>
+</section>
+
+<!-- 8 · Rozetli "neden biz" -->
+<section class="slide" aria-labelledby="s8-baslik">
+  <div class="ust">
+    <p class="kicker" data-rol="etiket">NEDEN BİZ</p>
+    <ul class="rozetler" data-rol="etiket" aria-label="Neden biz konuları; işaretli olanlar bu sayfada">
+      <li class="rozet on">✓ Artık</li>
+      <li class="rozet on">✓ Doğruluk</li>
+      <li class="rozet on">✓ Kurulum</li>
+      <li class="rozet">Uyum</li>
+    </ul>
+  </div>
+  <h2 class="h1" id="s8-baslik">Az artık, tutan tahmin, kısa kurulum hedefi</h2>
+  <div class="icerik">
+    <div class="statlar">
+      <div class="stat" data-kanit="K2">
+        <p class="bignum">%48</p>
+        <div class="cizgi-kisa" aria-hidden="true"></div>
+        <p class="stat-metin">daha az artan tabak</p>
+        <p class="ev" data-rol="dipnot">▸ test senaryomuzda</p>
+      </div>
+      <div class="stat" data-kanit="K3">
+        <p class="bignum">%91</p>
+        <div class="cizgi-kisa" aria-hidden="true"></div>
+        <p class="stat-metin">günde gerçek sayı aralıkta</p>
+        <p class="ev" data-rol="dipnot">▸ simülasyon</p>
+      </div>
+      <div class="stat" data-kanit="K4">
+        <p class="bignum">≤2<small>saat</small></p>
+        <div class="cizgi-kisa" aria-hidden="true"></div>
+        <p class="stat-metin">mutfak başına kurulum</p>
+        <p class="ev" data-rol="dipnot">▸ tasarım hedefi</p>
+      </div>
+    </div>
+    <p class="band-zemin">Her rakamın kaydı kanıt dosyasında durur</p>
+  </div>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>08</p>
+  <aside class="notes" hidden>Rozetler "neden biz" dizisinde nerede olduğumuzu gösterir; ✓ işaretli rozetler bu sayfada anlatılanlardır, durum yalnız renkle verilmez. Dördüncü konu (mevcut menü sistemine uyum) bir sonraki "neden biz" sayfasındadır. Kurulum süresi ölçülmüş değil, hedeftir. Çıkarılan: simülasyonun kurgusu (K3) ve kurulum hedefinin varsayımları (K4).</aside>
+</section>
+
+<!-- 9 · Kapanış + sınırlar -->
+<section class="slide kapanis" aria-labelledby="s9-baslik">
+  <p class="kicker" data-rol="etiket">SINIRLAR VE SONRAKİ ADIM</p>
+  <h2 class="h1" id="s9-baslik">Eksik kalanı bir dönemlik pilotta ölçelim</h2>
+  <svg class="motif" viewBox="0 0 560 220" aria-hidden="true" focusable="false">
+    <rect class="f-dekor" x="20" y="40" width="52" height="160" rx="6"/>
+    <rect class="f-dekor" x="96" y="80" width="52" height="120" rx="6"/>
+    <rect class="f-dekor" x="172" y="120" width="52" height="80" rx="6"/>
+    <rect class="f-vurgu" x="248" y="160" width="52" height="40" rx="6"/>
+    <circle class="f-zemin s-ikincil" cx="436" cy="110" r="96" stroke-width="6"/>
+    <circle class="f-zemin s-ikincil" cx="436" cy="110" r="60" stroke-width="4"/>
+  </svg>
+  <div class="icerik">
+    <table class="tablo">
+      <thead data-rol="etiket"><tr><th scope="col">SINIR VE NEDENİ</th><th scope="col" class="biz">CEVAP / SONRAKİ ADIM</th></tr></thead>
+      <tbody>
+        <tr><td><b>Yalnız geçmiş veri:</b> canlı servis yok</td><td class="biz">Pilotta her gün ölçeriz</td></tr>
+        <tr><td><b>Kurulum süresi:</b> yalnız hedef</td><td class="biz">İlk kurulumda süreyi ölçeriz</td></tr>
+      </tbody>
+    </table>
+    <p class="band-vurgu">Sonraki adım: bir dönemlik pilot · ardından canlı demo →</p>
+  </div>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>09</p>
+  <aside class="notes" hidden>Her sınır aynı sırayla söylenir: sınır, neden, cevap ya da sonraki adım. Talep: bir yemekhanede bir dönemlik pilot. Ardından canlı demoya geçilir. Çıkarılan: pilotun başarı ölçütleri (kanıt dosyasında, Sınırlar ve cevapları bölümü).</aside>
+</section>
+
+</main>
+</body>
+</html>

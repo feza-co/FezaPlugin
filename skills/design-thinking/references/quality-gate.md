@@ -38,6 +38,7 @@ Taslak v1 (bellekte) → Puanla (100 üzerinden) → Eşik ≥ 85 ve engelleyici
 | feza-pm — Proje Yönetimi | `LIFECYCLE_PICK_`, `SCOPE_`, `WBS_`, `ESTIMATES_`, `BUDGET_`, `ACTIVITIES_`, `RISK_REGISTER_`, `SWOT_`, `RACI_`, `STAKEHOLDERS_`, `COMM_PLAN_`, `COMPETITORS_` |
 | feza-hci — HCI | `HCI_REVIEW_`, `HEURISTIC_`, `USABILITY_`, `COGNITIVE_`, `COLOR_AUDIT_`, `PERSONAS_`, `PROTOTYPE_`, `DESIGN_THINKING_`, `DESIGN_RATIONALE_` |
 | feza-sqa — SQA | `SQA_PLAN_`, `TEST_PLAN_`, `METRICS_`, `INSPECTION_`, `TRACEABILITY_`, `CHANGE_`, `CR_`, `DEFECT_`, `DR_` |
+| feza-sunum — Sunum | `SUNUM_KANIT_` ile başlayanlar |
 | Bütünleşik paket raporu | Birden fazla çıktıyı tek dokümanda birleştiren raporlar (ör. `PACKAGE_`) |
 
 Eşleşme yoksa en yakın kriter seti seçilir; emin olunamıyorsa paket kriter setleri yerine yalnızca **Bölüm 4 engelleyicileri + "Teslim formatı" kriteri** ile kontrol edilir.
@@ -131,6 +132,17 @@ Sayısal araçlarla ölçülemeyen kriter statik incelemeyle kontrol edilir ve g
 | Standart atfı (IEEE 730, IEEE 1028, ISO/IEC/IEEE 12207) | %15 | Yok | Birine | İlgili tümüne |
 | Teslim formatı | %10 | Eksik | Kısmen | Tam |
 
+### feza-sunum — Sunum (kanıt defteri ve sunum raporu)
+
+| Kriter | Ağırlık | 1 | 3 | 5 |
+|--------|---------|---|---|---|
+| Kanıt bağlılığı (sunumdaki her rakam defterde; köken, dosya ya da komut, tarih) | %30 | Defter yok ya da rakamların < %50'si bağlı | %50–99 bağlı | %100 bağlı, S12 ve S13 geçer |
+| Doğrulama sonuçları (verify-deck S1–S16) | %20 | Rapor yok | FAIL var ama gerekçeli | FAIL yok |
+| Sınırlar ve cevapları | %15 | Sınır yok | Sınır var, cevap yok | Her sınırın cevabı ya da sonraki adımı var |
+| Jüri uyumu (yarışma kartı, rubrik ya da sponsor problemi eşlemesi, kaynaklı jüri verisi) | %15 | Yok | Kısmen | Her ana sayfa bir rubrik maddesine ya da sponsor problemine bağlı |
+| Bilinen Boşluklar | %10 | Bölüm yok | Etiketli | Gerekçeli + önerilen çözümlü |
+| Teslim formatı | %10 | Eksik | Kısmen | Tam |
+
 ### Bütünleşik Paket Raporu
 
 | Kriter | Ağırlık |
@@ -156,6 +168,7 @@ Bütünleşik paket raporu setinde her kriter yine 1-5 puanlanır (1 = yok, 3 = 
 - Yinelenen veya yeniden kullanılmış ID (FR-001 iki kez vb.).
 - Etiketsiz maliyet/ücret rakamı ("Varsayım: ..." etiketi olmadan).
 - feza-hci arayüz çıktılarında E1-E29 eşiklerinden birinin sağlanmaması (bkz. feza-hci engelleyicileri).
+- feza-sunum sunum çıktılarında verify-deck FAIL (S10 hariç) ya da defterde karşılığı olmayan rakam.
 
 ## 5. Görünürlük Kuralları
 

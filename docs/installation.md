@@ -1,6 +1,6 @@
 # Installation
 
-FezaPlugin ships five packages from one repository:
+FezaPlugin ships six packages from one repository:
 
 | Package | Skills |
 |---------|-------:|
@@ -9,15 +9,18 @@ FezaPlugin ships five packages from one repository:
 | `feza-hci` | 9 |
 | `feza-sqa` | 7 |
 | `feza-toolkit` | 6 |
+| `feza-sunum` | 1 |
 
-Install only what you need. `/feza-toolkit:full-package` calls skills from the other packages,
-so install all five packages if you plan to use it.
+Install only what you need. `/feza-toolkit:full-package` calls skills from the documentation
+packages, so install all five of them (`feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa` and
+`feza-toolkit`) if you plan to use it. It does not use `feza-sunum`.
 
 - [Claude Code](#claude-code)
 - [Codex](#codex)
 - [Cursor](#cursor)
 - [Gemini CLI](#gemini-cli)
 - [Other Agent Skills clients](#other-agent-skills-clients)
+- [Runtime dependencies of feza-sunum](#runtime-dependencies-of-feza-sunum)
 - [Updating and removing](#updating-and-removing)
 - [Troubleshooting](#troubleshooting)
 
@@ -33,6 +36,7 @@ The repository is a Claude Code plugin marketplace named `feza`
 /plugin install feza-hci@feza
 /plugin install feza-sqa@feza
 /plugin install feza-toolkit@feza
+/plugin install feza-sunum@feza
 ```
 
 Skills are then available as `/feza-<package>:<skill>`, for example
@@ -94,7 +98,7 @@ repository has a Cursor marketplace file at `.cursor-plugin/marketplace.json`
 ## Gemini CLI
 
 The repository root is a Gemini CLI extension (`gemini-extension.json`). Its skills come from the
-generated root `skills/` directory, which contains all 40 skills.
+generated root `skills/` directory, which contains all 41 skills.
 
 ```bash
 gemini extensions install https://github.com/feza-co/FezaPlugin
@@ -132,6 +136,28 @@ scans, for example:
 
 Always copy the whole skill folder, including `references/`.
 
+## Runtime dependencies of feza-sunum
+
+The `deck` skill in `feza-sunum` runs Node.js scripts, so it needs Node.js 20 or later. Its
+browser and PDF dependencies are not stored in the repository. On first use the scripts install
+them into a per-user cache: `playwright` 1.64.1 (Apache-2.0), `@axe-core/playwright` 4.14.0
+(MPL-2.0), `pdfjs-dist` 6.4.299 (Apache-2.0) and the Chromium browser used by Playwright.
+
+The cache root is the value of `FEZA_SUNUM_CACHE` when it is set. Otherwise it is:
+
+| Platform | Cache root |
+|----------|------------|
+| Windows | `%LOCALAPPDATA%\feza-sunum` |
+| macOS | `~/Library/Caches/feza-sunum` |
+| Linux | `${XDG_CACHE_HOME:-~/.cache}/feza-sunum` |
+
+npm packages go to `<root>/node/` and browsers to `<root>/ms-playwright/`. Set
+`FEZA_SUNUM_NO_INSTALL=1` to disable installation, for example on an offline machine or in CI
+where the cache is prepared in advance; a missing dependency then stops the script with exit
+code 2 and a message naming it. From the installed `deck` skill folder,
+`node scripts/deps.mjs --check` lists what the cache holds and `node scripts/deps.mjs --install`
+fills it ahead of time.
+
 ## Updating and removing
 
 - **Claude Code:** `/plugin marketplace update feza`, then reinstall or update the plugins from
@@ -144,6 +170,10 @@ Always copy the whole skill folder, including `references/`.
 
 - **A skill cannot find `references/...`:** make sure the whole skill folder was copied,
   including `references/`. Every skill is self-contained.
-- **`full-package` reports a missing package:** install all five packages.
+- **`full-package` reports a missing package:** install all five documentation packages
+  (every package except `feza-sunum`).
+- **`deck` stops with a missing dependency:** install Node.js 20 or later, unset
+  `FEZA_SUNUM_NO_INSTALL`, and run `node scripts/deps.mjs --install` from the `deck` skill folder.
+  On Linux, follow the printed `install-deps` command if Chromium's system libraries are missing.
 - **Commands do not appear in Claude Code:** run `/plugin` to confirm the plugins are enabled, then
   restart the session.

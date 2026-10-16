@@ -36,6 +36,7 @@ PACKAGES: dict[str, list[str]] = {
     "feza-sqa": ["sqa-plan", "test-plan", "metrics-plan", "inspection", "traceability-matrix", "change-control",
                  "defect-report"],
     "feza-toolkit": ["help", "lifecycle-pick", "full-package", "demo-script", "glossary", "brief-grill"],
+    "feza-sunum": ["deck"],
 }
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")

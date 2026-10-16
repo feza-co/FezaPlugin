@@ -16,6 +16,7 @@
 | `stakeholder-map` | `STAKEHOLDERS_<proje>.md` |
 | `comm-plan` | `COMM_PLAN_<proje>.md` |
 | `competitor-analysis` | `COMPETITORS_<proje>.md` |
+| `deck` | `SUNUM_<proje>.html`, `SUNUM_<proje>.pdf`, `SUNUM_KANIT_<proje>.md` |
 
 `<proje>` değeri sırasıyla:
 1. `package.json` / `pyproject.toml` / `Cargo.toml` `name` alanı
@@ -28,6 +29,8 @@ Hepsi **kebab-case**'e dönüştürülür (boşluk → tire, küçük harf, Tür
 
 Tüm çıktılar **proje kök dizinine** yazılır. Alt klasör YOK. Bir `docs/` klasörü zaten varsa, opsiyonel olarak `docs/` altına da yazılabilir; yoksa kök.
 
+`feza-sunum` paketinin görsel çıktıları (sunum HTML/PDF, video) Markdown ve "diyagram üretilmez" kuralının dışındadır; bunlara eşlik eden `SUNUM_KANIT_` ve `VIDEO_` raporları bu belgedeki kurallara uyar. Ara çalışma dosyaları proje kökünde `.feza/` altında tutulur.
+
 ## Üst Bilgi
 
 Varsayılan teslim formatında üst bilgi alanları **kapak sayfasındaki tabloya** yerleşir (bkz. "Teslim Formatı"). Kullanıcı sade format istediğinde dosyanın başına şu blok konur:
@@ -39,7 +42,7 @@ Varsayılan teslim formatında üst bilgi alanları **kapak sayfasındaki tabloy
 > Standart/Kaynak: <ilgili standart, ör. ISO/IEC/IEEE 29148:2018>
 ```
 
-`<paket>` ad alanları: `feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit` (ör. `/feza-requirements:srs-generate`, `/feza-pm:wbs`).
+`<paket>` ad alanları: `feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit`, `feza-sunum` (ör. `/feza-requirements:srs-generate`, `/feza-pm:wbs`).
 
 ## Teslim Formatı
 

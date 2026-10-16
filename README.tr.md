@@ -2,17 +2,18 @@
 
 [![CI](https://github.com/feza-co/FezaPlugin/actions/workflows/ci.yml/badge.svg)](https://github.com/feza-co/FezaPlugin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.3.0-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.4.0-informational.svg)](CHANGELOG.md)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20CLI-555.svg)](docs/installation.md)
 
 [English](README.md)
 
 FezaPlugin, bir proje özetini (brief) ya da mevcut bir kod tabanını standartlara uygun yazılım
-mühendisliği dokümanlarına dönüştüren 40 ajan skill'inden oluşan bir settir: gereksinim
-spesifikasyonları, proje planları, UX değerlendirmeleri ve kalite
-güvence planları; ayrıca HCI ilkelerinden tasarlanmış, erişilebilirliği denetlenmiş, çalışan
-kullanıcı arayüzleri. Her skill deponuzda mevcut olanı okur, en fazla birkaç hedefli soru sorar ve
-projenize eksiksiz, incelemeye hazır bir Markdown dokümanı yazar.
+mühendisliği dokümanlarına dönüştüren, altı pakette toplanmış 41 ajan skill'inden oluşan bir
+settir: gereksinim spesifikasyonları, proje planları, UX değerlendirmeleri ve kalite güvence
+planları; ayrıca HCI ilkelerinden tasarlanmış, erişilebilirliği denetlenmiş, çalışan kullanıcı
+arayüzleri ve hackathon jürileri için kanıtlı sunumlar. Her skill deponuzda mevcut olanı okur, en
+fazla birkaç hedefli soru sorar ve projenize eksiksiz, incelemeye hazır bir Markdown dokümanı
+yazar (sunum ayrıca bir HTML dosyası ve onun PDF'i olarak gelir).
 
 ## Neden FezaPlugin
 
@@ -39,9 +40,11 @@ projenize eksiksiz, incelemeye hazır bir Markdown dokümanı yazar.
 | [`feza-hci`](plugins/feza-hci) | 9 | HCI ve UX: değerlendirmeler, heuristik denetim, kullanılabilirlik testi, erişilebilirlik, personalar, arayüz tasarımı ve kodlaması |
 | [`feza-sqa`](plugins/feza-sqa) | 7 | Yazılım kalite güvencesi: SQA planı, test planı, metrikler, inceleme, izlenebilirlik, değişiklik ve kusur kontrolü |
 | [`feza-toolkit`](plugins/feza-toolkit) | 6 | Paketler arası araçlar: brief netleştirme mülakatı, menü, yaşam döngüsü seçimi, tam paket orkestrasyonu, demo senaryosu, sözlük |
+| [`feza-sunum`](plugins/feza-sunum) | 1 | Hackathon ve jüri sunumları: proje reposundan jüriye özel, kanıtlı HTML ve PDF sunumlar |
 
-> **Not:** `/feza-toolkit:full-package` diğer paketlerin skill'lerini çağırır. Eksiksiz bir doküman
-> seti üretmek için beş paketin tamamını kurun.
+> **Not:** `/feza-toolkit:full-package` diğer doküman paketlerinin skill'lerini çağırır. Eksiksiz
+> bir doküman seti üretmek için beş doküman paketini (`feza-requirements`, `feza-pm`, `feza-hci`,
+> `feza-sqa`, `feza-toolkit`) kurun; `feza-sunum` bunun için gerekmez.
 
 ## Skill'ler
 
@@ -186,11 +189,23 @@ Bu sürümde eklenen **E14-E29** kriterleri:
 | `/feza-toolkit:brief-grill` | Bir brief'i karar ağacı mülakatıyla sabitler: seferde tek çoktan seçmeli soru sorar (problem ve kimin problemi, hedef kullanıcı, çözümün ne olduğu ve ne olmadığı, temel özellikler, kısıtlar, başarı ölçütleri, riskler, teslim biçimi) ve ağacın her dalı kapanana kadar sürer; ardından kararları ve açık varsayımları brief sonuna ekler. Soru sınırı yoktur; dosyadan okunabilecek hiçbir şey sorulmaz. | Güncellenmiş `BRIEF.md` (karar tablosu) |
 | `/feza-toolkit:help` | FezaPlugin menüsünü gösterir: paketler, her skill'in dayandığı standart ya da yöntem, nasıl çağrılacağı ve önerilen ilk adım. Dosya yazmaz. | Sohbet |
 | `/feza-toolkit:lifecycle-pick` | Bir yazılım geliştirme yaşam döngüsü (SDLC) modeli önerir. Projeyi gereksinim netliği, ekip deneyimi, müşteri katılımı, zaman baskısı ve teknoloji riski açısından puanlar; Waterfall, Incremental ve Iterative ile Agile/Scrum, Kanban, V-Model, Spiral ve Hybrid'i karşılaştırır; seçilen modelin artı ve eksilerini ve ayrıntılı planını (fazlar ya da sprintler, roller, artefaktlar, kadans, riskler) verir. Varsa kapsam, SRS, paydaş, risk ve tahmin dosyalarını okur. | `LIFECYCLE_PICK_<proje>.md` |
-| `/feza-toolkit:full-package` | Tek bir proje brief'inden yola çıkarak diğer paketlerin çekirdek skill'lerini mantıklı bir sırayla çalıştıran ve her çıktıyı bir sonrakine girdi yapan orkestratör. Mini (8 dosya), Standard (15 dosya) ya da Full (24+ dosya) paket seçilir; çalışma, üretilen dosyaları, önerilen sonraki adımları ve bilinen boşlukları listeleyen bir `PACKAGE_<proje>.md` manifestiyle biter. Diğer tüm paketlerin kurulu olması gerekir. | Doküman seti ve `PACKAGE_<proje>.md` |
+| `/feza-toolkit:full-package` | Tek bir proje brief'inden yola çıkarak diğer paketlerin çekirdek skill'lerini mantıklı bir sırayla çalıştıran ve her çıktıyı bir sonrakine girdi yapan orkestratör. Mini (8 dosya), Standard (15 dosya) ya da Full (24+ dosya) paket seçilir; çalışma, üretilen dosyaları, önerilen sonraki adımları ve bilinen boşlukları listeleyen bir `PACKAGE_<proje>.md` manifestiyle biter. Beş doküman paketinin kurulu olması gerekir (`feza-sunum` gerekmez). | Doküman seti ve `PACKAGE_<proje>.md` |
 | `/feza-toolkit:demo-script` | Paydaşlar, yatırımcılar, müşteriler ya da yönetim kurulu için 10-15 dakikalık bir sunum hazırlar: zamanlanmış akış (açılış, problem, çözüm, canlı demo, mimari, PERT tahminleri, DRE ve risk skorları gibi sayısal kanıtlar, standart uyumu, kapanış) ve ROI, takvim, risk, güvenlik, ölçeklenebilirlik, rekabet ve benimseme konularında hazır cevaplı soru-cevap bankası. Rakamları mevcut FezaPlugin çıktılarından alır. | `DEMO_SCRIPT_<proje>.md` |
 | `/feza-toolkit:glossary` | Gereksinim, proje yönetimi, ISO/IEC standartları, HCI ve SQA terimlerinden oluşan, alfabetik ve kategorize edilmiş iki dilli Türkçe-İngilizce sözlük üretir. Her madde karşılığı, tanımı, kaynak standart referansını, ilgili FezaPlugin skill'ini ve bir kullanım örneğini verir. Girdi gerektirmez; alana ya da terime göre filtrelenebilir. | `GLOSSARY_<lang>.md` |
 
 > `brief-grill`, [grill-me-skill (Rob Mitt)](https://github.com/robmitt/grill-me-skill) yaklaşımından uyarlanmıştır.
+
+### feza-sunum
+
+| Komut | Ne yapar | Çıktı |
+|-------|----------|-------|
+| `/feza-sunum:deck` | Bir hackathon ya da jüri için proje reposundan jüriye özel bir sunum hazırlar. Kanıtı önce repodan ve dokümanlardan toplar (README, `docs/`, manifest dosyaları, test ve benchmark betikleri, önceki FezaPlugin çıktıları); projeyi yalnızca komut listesini onaylamanızdan sonra çalıştırır. `DEMO_SCRIPT_<proje>.md` varsa akışı ve süreyi oradan alır. Tarzı jüriden türetir: sponsorun marka rengi (yalnızca WCAG AA metin kontrastının gerektirdiği kadar koyulaştırılır), sektörün kendi dili ve jürinin kendi yayımladığı rakamlar. Sunumdaki her rakam kanıt defterindeki bir kayda bağlanır ve görünür bir köken etiketi taşır (ölçüm, test senaryosu, simülasyon, tasarım hedefi, tahmin ya da dış kaynak); her sınırın cevabı ya da sonraki adımı yazılır. Tek dosya HTML sunum `verify-deck` ile S1-S16 eşiklerine göre denetlenir (başlık ≥ 72 px, gövde ≥ 48 px, sayfa başına en fazla 60 kelime, gerçek zeminle AA kontrast, kanıtsız rakam yok, dış kaynak yok, axe-core), Chromium ile PDF'e çevrilir ve sayfa sayfa gözle incelenir. PPTX ve soru-cevap bankası üretmez (bu `/feza-toolkit:demo-script`'in işidir). | `SUNUM_<proje>.html`, `SUNUM_<proje>.pdf`, `SUNUM_KANIT_<proje>.md` |
+
+> **Otomatik denetim ve PDF için Node.js 20+ gerekir.** Playwright, axe-core ve pdf.js ilk
+> kullanımda deponuza değil kullanıcı önbelleğine kurulur; bkz.
+> [feza-sunum README](plugins/feza-sunum/README.md#dependencies). Ara dosyalar (denetim raporu,
+> sayfa görüntüleri, ekran görüntüleri, komut kayıtları) `.feza/deck/<YYYYMMDD-HHMMSS>/` altına
+> yazılır.
 
 ## Hızlı Başlangıç
 
@@ -204,8 +219,8 @@ Tüm platformlar için ayrıntılı talimatlar [docs/installation.md](docs/insta
 /plugin install feza-pm@feza
 ```
 
-`feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa` ve `feza-toolkit` paketlerinden
-istediğinizi aynı şekilde kurun.
+`feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit` ve `feza-sunum`
+paketlerinden istediğinizi aynı şekilde kurun.
 
 ### Codex
 
@@ -253,6 +268,8 @@ ve diğerleri) kökteki `skills/` dizininin bir kopyasını da kullanabilir; bkz
 4. **Teslim formatı.** Son doküman kapak sayfası, özet, numaralı içindekiler, kaynakça ve
    "Bilinen Boşluklar" bölümüyle proje köküne yazılır. Sade format istenirse bunların yerine kısa
    bir üst bilgi kullanılır. Sohbetteki kısa özet dosyayı gösterir ve sıradaki skill'i önerir.
+   `/feza-sunum:deck` kanıt dosyasını bu formatta teslim eder; sunumun kendisini tek dosya HTML ve
+   onun PDF'i olarak yazar.
 
 ## Örnek akış
 
@@ -279,11 +296,15 @@ FezaPlugin/
 ├── gemini-extension.json             Gemini CLI uzantısı
 ├── plugins/<paket>/                  Her paketin tek kaynağı
 │   ├── .claude-plugin/ .codex-plugin/ .cursor-plugin/   plugin manifestleri
-│   └── skills/<skill>/SKILL.md + references/
+│   └── skills/<skill>/SKILL.md + references/ (+ scripts/, assets/)
 ├── shared/                           Ortak başvuru dosyaları; sync.py ile her skill'e kopyalanır
 ├── skills/                           Tüm skill'lerin üretilmiş düz kopyası (düzenlemeyin)
 ├── scripts/sync.py                   Ortak dosyaları kopyalar, skill'leri yansıtır, sürümleri eşitler
 ├── scripts/validate.py               CI'da çalışan statik kontroller
+├── tests/hci/                        verify-ui fixture seti
+├── tests/sunum/                      feza-sunum betiklerinin node:test testleri (deck/)
+├── .github/workflows/ci.yml          Eşitleme, doğrulama, betik sözdizimi, Markdown lint, HCI fixture'ları
+├── .github/workflows/sunum.yml       feza-sunum testleri (deck işi)
 ├── docs/                             Kurulum, mimari ve skill yazım kılavuzları
 └── VERSION                           Tüm manifestler için tek sürüm
 ```

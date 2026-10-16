@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>S9 örneği: opacity ile soluklaşan metin</title>
+<!--
+  Test fixture'ı (verify-deck.mjs): yalnız S9'u düşürür. Renkleri tek başına AA'yı geçen üç
+  metin CSS opacity ile soluklaşır:
+    - .soluk: öğenin kendi opacity değeri (.4); 48 px #5a6878 beyaz zeminde yaklaşık 1,8:1.
+    - .soluk-kap: atanın opacity değeri (.4); içindeki 48 px #1d2733 metin yaklaşık 2,4:1.
+    - .band: koyu zeminli kutu opacity .3 ile grup olarak soluklaşır; beyaz metin artık
+      açık gri zemin üzerindedir, yaklaşık 1,9:1.
+  Büyük metin eşiği 3:1'dir; üç öğe de S9 detayında görünür. S10 bilgi amaçlıdır.
+-->
+<style>
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#ffffff}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:#1d2733}
+p,h1{margin:0}
+.slide{position:relative;width:1920px;height:1080px;padding:96px 120px 0;background:#ffffff;border-left:12px solid #ff671e;display:flex;flex-direction:column;align-items:flex-start}
+.kicker{font-size:36px;font-weight:700;letter-spacing:.1em;line-height:1.2;color:#cd4b00}
+.h1{margin-top:24px;font-size:72px;font-weight:700;line-height:1.15;max-width:1500px}
+.alt{margin-top:24px;font-size:48px;line-height:1.25;max-width:1500px}
+.soluk{color:#5a6878;opacity:.4}
+.soluk-kap{opacity:.4}
+.band{margin-top:48px;padding:24px 40px;font-size:48px;line-height:1.25;max-width:1500px;background:#1d2733;color:#ffffff;opacity:.3}
+.foot{position:absolute;right:120px;bottom:48px;font-size:36px;line-height:1.2;color:#5a6878}
+aside.notes{display:none}
+</style>
+</head>
+<body>
+<main>
+<section class="slide">
+  <p class="kicker" data-rol="etiket">SOLUK KATMAN</p>
+  <h1 class="h1">Opaklık kontrastı düşürür</h1>
+  <p class="alt soluk">Kendi opaklığı düşük metin.</p>
+  <div class="soluk-kap">
+    <p class="alt">Atası soluk olan metin.</p>
+  </div>
+  <p class="band">Soluk koyu bant üzerindeki metin.</p>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>1</p>
+</section>
+</main>
+</body>
+</html>

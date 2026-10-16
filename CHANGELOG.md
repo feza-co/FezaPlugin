@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `feza-sunum` package with the `deck` skill (`/feza-sunum:deck`): builds a jury-specific,
+  evidence-backed presentation for a hackathon or jury from a project repository. It reads the
+  repository, its documents and `DEMO_SCRIPT_<project>.md` (flow and timing) when present, and runs
+  the project for missing figures or screenshots only after the user approves the command list.
+  The style is derived from the jury: the sponsor's brand colour, darkened only as far as WCAG AA
+  text contrast requires (`scripts/palette.mjs`), the sector's language and the jury's own
+  published figures. Every figure is tied to an entry in the evidence ledger (`scripts/ledger.mjs`)
+  and shown with a provenance label (measurement, test scenario, simulation, design target,
+  estimate, external source). The single-file HTML deck is checked against thresholds S1-S16
+  (`scripts/verify-deck.mjs`: type size, title lines, words per page, layout, AA contrast against
+  the real background, unsourced figures, ledger IDs, external resources, placeholders, axe-core),
+  rendered to PDF with Chromium (`scripts/render.mjs`) and reviewed visually page by page. Outputs:
+  `SUNUM_<project>.html`, `SUNUM_<project>.pdf` and `SUNUM_KANIT_<project>.md`, with intermediate
+  files in `.feza/deck/<YYYYMMDD-HHMMSS>/`. Playwright 1.64.1, @axe-core/playwright 4.14.0 and
+  pdfjs-dist 6.4.299 are installed on first use into a user cache, never into the repository
+  (`FEZA_SUNUM_CACHE`, `FEZA_SUNUM_NO_INSTALL`). Tests live in `tests/sunum/deck/` and run in the
+  `deck` job of the new `.github/workflows/sunum.yml` workflow. FezaPlugin now ships 41 skills in
+  6 packages.
+
 ## [2.3.0] - 2026-10-02
 
 ### Removed

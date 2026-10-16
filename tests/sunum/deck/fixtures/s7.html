@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>S7 örneği: taşan metin kutusu</title>
+<!--
+  Test fixture'ı (verify-deck.mjs): yalnız S7'yi düşürür. Sabit boyutlu (900 × 120 px)
+  overflow:hidden kutuda dört beş satır tutan metin var; scrollHeight clientHeight'ı aşar.
+-->
+<style>
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#ffffff}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:#1d2733}
+p,h1{margin:0}
+.slide{position:relative;width:1920px;height:1080px;padding:96px 120px 0;background:#ffffff;border-left:12px solid #ff671e;display:flex;flex-direction:column;align-items:flex-start}
+.kicker{font-size:36px;font-weight:700;letter-spacing:.1em;line-height:1.2;color:#cd4b00}
+.h1{margin-top:24px;font-size:72px;font-weight:700;line-height:1.15;max-width:1500px}
+.kutu{margin-top:48px;width:900px;height:120px;overflow:hidden;font-size:48px;line-height:1.25}
+.foot{position:absolute;right:120px;bottom:48px;font-size:36px;line-height:1.2;color:#5a6878}
+aside.notes{display:none}
+</style>
+</head>
+<body>
+<main>
+<section class="slide">
+  <p class="kicker" data-rol="etiket">TAŞAN METİN</p>
+  <h1 class="h1">Kutu metni gizler</h1>
+  <div class="kutu">Bu kutunun yüksekliği sabittir ve taşan metni gizler. Metin satırlara bölündükçe kutunun altına iner ve okunmaz. Denetim bu taşmayı kaydırma yüksekliğinden yakalar.</div>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>1</p>
+</section>
+</main>
+</body>
+</html>

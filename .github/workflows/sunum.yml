@@ -1,0 +1,59 @@
+name: Sunum
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/feza-sunum/**"
+      - "tests/sunum/**"
+      - ".github/workflows/sunum.yml"
+  pull_request:
+    paths:
+      - "plugins/feza-sunum/**"
+      - "tests/sunum/**"
+      - ".github/workflows/sunum.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sunum-${{ github.ref }}
+  cancel-in-progress: true
+
+# feza-sunum paketinin testleri. Her skill kendi işini ekler: deck burada;
+# video skill'i birleştiğinde kendi işini (video) bu dosyaya ekler. İki iş aynı
+# önbellek kökünü ve aynı playwright sürümünü (1.64.1) kullanır.
+jobs:
+  deck:
+    name: deck tests
+    runs-on: ubuntu-latest
+    env:
+      # deps.mjs bağımlılıkları yalnız bu önbellekten çözer: npm paketleri
+      # <kök>/node/, Chromium <kök>/ms-playwright/. FEZA_SUNUM_NO_INSTALL=1 ile
+      # testler sırasında ağ kurulumu kapatılır; FEZA_SUNUM_DECK_STRICT=1 ile
+      # Chromium başlatılamazsa testler atlanmaz, FAIL olur.
+      FEZA_SUNUM_CACHE: ${{ github.workspace }}/.cache/feza-sunum
+      FEZA_SUNUM_NO_INSTALL: "1"
+      FEZA_SUNUM_DECK_STRICT: "1"
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.cache/feza-sunum/ms-playwright
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install deck dependencies into the feza-sunum cache
+        run: |
+          set -euo pipefail
+          mkdir -p "$FEZA_SUNUM_CACHE/node"
+          # deps.mjs önbelleği yalnız package.json varsa çözer (createRequire).
+          printf '{"name":"feza-sunum-deps","private":true}' > "$FEZA_SUNUM_CACHE/node/package.json"
+          npm install --prefix "$FEZA_SUNUM_CACHE/node" --no-save playwright@1.64.1 @axe-core/playwright@4.14.0 pdfjs-dist@6.4.299
+          npx --prefix "$FEZA_SUNUM_CACHE/node" playwright install --with-deps chromium
+
+      # Dizin biçimi (node --test tests/sunum/deck/) Node >= 21'de çalışmaz;
+      # tırnaklı glob'u Node kendisi genişletir.
+      - name: Run deck tests
+        run: node --test "tests/sunum/deck/*.test.mjs"

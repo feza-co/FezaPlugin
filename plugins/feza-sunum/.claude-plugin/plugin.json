@@ -1,0 +1,21 @@
+{
+  "name": "feza-sunum",
+  "displayName": "FezaPlugin Sunum",
+  "version": "2.4.0",
+  "description": "Presentation skills for hackathons and juries: deck builds a jury-specific, evidence-backed HTML and PDF presentation from a project repository.",
+  "author": {
+    "name": "Feza"
+  },
+  "homepage": "https://github.com/feza-co/FezaPlugin/tree/main/plugins/feza-sunum",
+  "repository": "https://github.com/feza-co/FezaPlugin",
+  "license": "MIT",
+  "keywords": [
+    "presentation",
+    "deck",
+    "pitch-deck",
+    "hackathon",
+    "evidence",
+    "accessibility",
+    "agent-skills"
+  ]
+}
