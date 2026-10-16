@@ -10,6 +10,11 @@
  *
  * pngBoyutu(dosya)
  *   PNG'nin piksel boyutunu IHDR baytlarından okur: { w, h }.
+ *
+ * pikselRengi(png, x, y)
+ *   PNG'yi Chromium'da bir <canvas>'a çizer ve (x, y) cihaz pikselinin rengini
+ *   [r, g, b] olarak döner (getImageData). Koordinatlar PNG'nin kendi pikselleridir;
+ *   deviceScaleFactor 2 ile alınmış görüntüde CSS (300, 140) = piksel (600, 280).
  */
 
 import { readFileSync } from 'node:fs';
@@ -64,4 +69,43 @@ export function pngBoyutu(dosya) {
     throw new Error('PNG değil ya da IHDR yok: ' + dosya);
   }
   return { w: baytlar.readUInt32BE(16), h: baytlar.readUInt32BE(20) };
+}
+
+/**
+ * pikselRengi(png, x, y) -> Promise<[r, g, b]>
+ *   PNG dosyasını data: URL olarak Chromium sayfasında bir <canvas>'a çizer ve
+ *   getImageData ile (x, y) cihaz pikselini okur. Koordinat görüntü dışındaysa
+ *   hata fırlatır. Her çağrı kendi Chromium'unu başlatır ve kapatır.
+ */
+export async function pikselRengi(png, x, y) {
+  if (!Number.isInteger(x) || !Number.isInteger(y)) {
+    throw new TypeError('pikselRengi: x ve y tam sayı olmalı.');
+  }
+  const veri = 'data:image/png;base64,' + readFileSync(png).toString('base64');
+  const tarayici = await launchChromium();
+  try {
+    const sekme = await tarayici.newPage();
+    return await sekme.evaluate(
+      async ({ veri, x, y }) => {
+        const resim = new Image();
+        resim.src = veri;
+        await resim.decode();
+        const w = resim.naturalWidth;
+        const h = resim.naturalHeight;
+        if (x < 0 || y < 0 || x >= w || y >= h) {
+          throw new Error('Piksel görüntü dışında: (' + x + ', ' + y + '), boyut ' + w + ' × ' + h);
+        }
+        const tuval = document.createElement('canvas');
+        tuval.width = w;
+        tuval.height = h;
+        const baglam = tuval.getContext('2d');
+        baglam.drawImage(resim, 0, 0);
+        const d = baglam.getImageData(x, y, 1, 1).data;
+        return [d[0], d[1], d[2]];
+      },
+      { veri, x, y }
+    );
+  } finally {
+    await tarayici.close().catch(() => {});
+  }
 }
