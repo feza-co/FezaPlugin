@@ -171,6 +171,29 @@ test('s12-bos-kanit: kimliksiz data-kanit rakamı S12\'den gizlemez (defterli ve
   }
 });
 
+test('s4-svg: SVG yazısı ekran matrisiyle ölçülür (preserveAspectRatio, <g transform>, iç içe <svg>)', async (t) => {
+  if (!(await tarayiciGerekli(t))) return;
+  const s4 = async (ad) => (await verifyDeck(join(FIXTURES, ad))).results.S4;
+  // meet: min(1680 / 800, 280 / 400) = 0,7 → 40 × 0,7 = 28 px (genişlik oranı 84 px sanırdı).
+  const oran = await s4('s4-svg-oran.html');
+  assert.equal(oran.ok, false);
+  assert.equal(oran.value, 28);
+  assert.deepEqual(oran.detay.map((d) => [d.oge.split(' ')[0], d.deger]), [
+    ['text.eksen.eski', 28],
+    ['text.eksen.yeni', 28],
+  ]);
+  // scale(0.5) içinde 60 → 30 px; grup dışındaki 40 px başlık geçer.
+  const grup = await s4('s4-svg-grup.html');
+  assert.equal(grup.ok, false);
+  assert.deepEqual(grup.detay.map((d) => [d.oge.split(' ')[0], d.deger]), [['text.etiket', 30]]);
+  // slice (×2), <g transform="scale(2)"> ve iç içe <svg> (×2 × 2) yazıları 40 px çizilir;
+  // en küçük S4 değeri 36 px'lik etiket ve altbilgidir.
+  const gecer = await s4('s4-svg-gecer.html');
+  assert.equal(gecer.ok, true, JSON.stringify(gecer.detay));
+  assert.equal(gecer.value, 36);
+  assert.deepEqual(gecer.detay, []);
+});
+
 // Yazı tipinden bağımsız: ölçülen kutuların hepsi açık genişlik ve yükseklik taşır.
 const TUVAL_SUNUMU = `<!doctype html>
 <html lang="tr">

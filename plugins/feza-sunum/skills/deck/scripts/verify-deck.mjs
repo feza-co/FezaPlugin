@@ -19,8 +19,11 @@
  *       line-height: normal ise 1,2 × font-size
  *   S3  rolsüz gövde metni ≥ 48 px (.h1 ve SVG dışı; data-rol etiket/dipnot/altbilgi
  *       dışındaki değerler de gövde sayılır)
- *   S4  data-rol = etiket | dipnot | altbilgi metni ve SVG <text> ≥ 36 px. SVG'de
- *       font-size × (svg genişliği / viewBox genişliği); viewBox yoksa çarpan 1
+ *   S4  data-rol = etiket | dipnot | altbilgi metni ve SVG <text> ≥ 36 px. SVG'de ekranda
+ *       çizilen boyut ölçülür: font-size × hypot(m.c, m.d), m = öğenin getScreenCTM()
+ *       matrisi (viewBox, preserveAspectRatio, iç içe <svg>, <g transform> ve HTML
+ *       atalarının transform'u dahil). Matris alınamazsa (null) font-size × (svg
+ *       genişliği / viewBox genişliği); viewBox yoksa çarpan 1
  *   S5  sayfa başına kelime ≤ 60 (`aside.notes` hariç; harf ya da rakam içeren parçalar)
  *   S6  tuvalden (sayfanın sol üst köşesinden başlayan 1920 × 1080 dikdörtgen) 1 px'ten
  *       fazla taşan öğe yok; boyutu tuvalden 1 px'ten fazla farklı sayfa da raporlanır.
@@ -34,8 +37,8 @@
  *   S9  metin kontrastı, ata zeminlerine karşı (yarı saydam katmanlar bindirilir, zemin
  *       yoksa #ffffff). Öğenin ve atalarının CSS opacity değeri grubu (zemini dahil)
  *       soldurur; metin ve zemin pikseli buna göre hesaplanır. ≥ 4,5:1; büyük metin
- *       (≥ 24 px ya da ≥ 18,66 px ve ağırlık ≥ 700) ≥ 3:1. Kontrast yuvarlanmadan
- *       karşılaştırılır.
+ *       (≥ 24 px ya da ≥ 18,66 px ve ağırlık ≥ 700; SVG'de S4'teki çizilen boyut)
+ *       ≥ 3:1. Kontrast yuvarlanmadan karşılaştırılır.
  *   S10 aynı ölçüm, AAA eşikleri (7:1, büyük 4,5:1). Yalnız bilgi: eşik altında öğe
  *       varsa `ok: null` ve `value` = öğe sayısı; hiçbir zaman FAIL değildir.
  *   S11 text-transform: uppercase | lowercase olan metin öğesi yok
@@ -199,7 +202,14 @@ function sayfadaOlc(p) {
   );
 
   const yaziBoyutu = (el) => parseFloat(getComputedStyle(el).fontSize) || 0;
+  // SVG metninin çizim ölçeği ekran matrisinden: getScreenCTM() viewBox,
+  // preserveAspectRatio (meet küçük, slice büyük oranı alır), iç içe <svg>, <g transform>,
+  // öğenin kendi transform'u ve HTML atalarının CSS transform'unu içerir. Dikey eksen
+  // alınır: hypot(c, d), döndürmede de tam. Matris yoksa (null) eski yaklaşım:
+  // svg genişliği / viewBox genişliği; viewBox yoksa 1.
   const svgOlcegi = (el) => {
+    const m = typeof el.getScreenCTM === 'function' ? el.getScreenCTM() : null;
+    if (m) return Math.hypot(m.c, m.d);
     const svg = el.ownerSVGElement;
     if (!svg) return 1;
     const vb = svg.viewBox && svg.viewBox.baseVal;

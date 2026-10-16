@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>S4 örneği: SVG en-boy oranı</title>
+<!--
+  Test fixture'ı (verify-deck.mjs): yalnız S4'ü düşürür. viewBox 800 × 400 olan grafik
+  1680 × 280 px kutuya çizilir. preserveAspectRatio varsayılanı (xMidYMid meet) iki
+  oranın küçüğünü alır: min(1680 / 800, 280 / 400) = 0,7. font-size 40 olan eksen
+  yazıları ekranda 28 px'tir (eşik 36 px). Yalnız genişlik oranı (1680 / 800 = 2,1)
+  kullanılsaydı 84 px sanılırdı. Diğer metinler 36 px ve üzeridir.
+-->
+<style>
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#ffffff}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:#1d2733}
+p,h1{margin:0}
+.slide{position:relative;width:1920px;height:1080px;padding:96px 100px 0;background:#ffffff;border-left:12px solid #ff671e;display:flex;flex-direction:column;align-items:flex-start}
+.kicker{font-size:36px;font-weight:700;letter-spacing:.1em;line-height:1.2;color:#cd4b00}
+.h1{margin-top:24px;font-size:72px;font-weight:700;line-height:1.15;max-width:1500px}
+.alt{margin-top:24px;font-size:48px;line-height:1.25;max-width:1500px}
+.grafik{display:block;margin-top:32px;width:1680px;height:280px;flex:none}
+.foot{position:absolute;right:120px;bottom:48px;font-size:36px;line-height:1.2;color:#5a6878}
+aside.notes{display:none}
+</style>
+</head>
+<body>
+<main>
+<section class="slide">
+  <p class="kicker" data-rol="etiket">EN-BOY ORANI</p>
+  <h1 class="h1">Grafik yazısı küçülür</h1>
+  <p class="alt">Kutu oranı viewBox oranından farklıdır.</p>
+  <svg class="grafik" width="1680" height="280" viewBox="0 0 800 400" role="img" aria-label="Eski ve yeni yöntemin karşılaştırması">
+    <rect x="150" y="160" width="200" height="160" fill="#ff671e"/>
+    <rect x="450" y="60" width="200" height="260" fill="#ff671e"/>
+    <text class="eksen eski" x="250" y="385" font-size="40" fill="#1d2733" text-anchor="middle">Eski</text>
+    <text class="eksen yeni" x="550" y="385" font-size="40" fill="#1d2733" text-anchor="middle">Yeni</text>
+  </svg>
+  <p class="foot" data-rol="altbilgi" data-rakam-muaf>1</p>
+</section>
+</main>
+</body>
+</html>
