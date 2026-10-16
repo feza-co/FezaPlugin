@@ -2,17 +2,18 @@
 
 [![CI](https://github.com/feza-co/FezaPlugin/actions/workflows/ci.yml/badge.svg)](https://github.com/feza-co/FezaPlugin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.3.0-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.4.0-informational.svg)](CHANGELOG.md)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20CLI-555.svg)](docs/installation.md)
 
 [Türkçe](README.tr.md)
 
-FezaPlugin is a set of 40 agent skills that turn a project brief or an existing codebase into
-standards-aligned software engineering documents: requirements specifications, project plans,
-UX evaluations and quality assurance plans, plus working,
-accessibility-checked user interfaces designed from HCI principles. Each skill reads what is
-already in your repository, asks at most a few targeted questions, and writes a complete,
-review-ready Markdown document to your project.
+FezaPlugin is a set of 41 agent skills in six packages that turn a project brief or an existing
+codebase into standards-aligned software engineering documents: requirements specifications,
+project plans, UX evaluations and quality assurance plans, plus working, accessibility-checked
+user interfaces designed from HCI principles and evidence-backed presentation decks for hackathon
+juries. Each skill reads what is already in your repository, asks at most a few targeted
+questions, and writes a complete, review-ready Markdown document to your project (a deck also
+comes as an HTML file and its PDF).
 
 ## Why FezaPlugin
 
@@ -37,9 +38,11 @@ review-ready Markdown document to your project.
 | [`feza-hci`](plugins/feza-hci) | 9 | HCI and UX: reviews, heuristic evaluation, usability testing, accessibility, personas, UI design and build |
 | [`feza-sqa`](plugins/feza-sqa) | 7 | Software quality assurance: SQA plan, test plan, metrics, inspection, traceability, change and defect control |
 | [`feza-toolkit`](plugins/feza-toolkit) | 6 | Cross-package utilities: brief clarification interview, menu, lifecycle selection, full package orchestration, demo script, glossary |
+| [`feza-sunum`](plugins/feza-sunum) | 1 | Presentations for hackathons and juries: jury-specific, evidence-backed HTML and PDF decks from a project repository |
 
-> **Note:** `/feza-toolkit:full-package` calls skills from the other packages. Install all five
-> packages to generate a complete documentation set.
+> **Note:** `/feza-toolkit:full-package` calls skills from the other documentation packages.
+> Install the five documentation packages (`feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`,
+> `feza-toolkit`) to generate a complete documentation set; `feza-sunum` is not required for it.
 
 ## Skills
 
@@ -184,11 +187,22 @@ Related tools and references:
 | `/feza-toolkit:brief-grill` | Pins down a brief through a decision-tree interview: asks one multiple-choice question at a time (problem and whose problem, target user, what the solution is and is not, key features, constraints, success criteria, risks, delivery) until every branch of the tree is resolved, then appends the decisions and open assumptions to the brief. No total question limit; asks nothing that can be read from files. | Updated `BRIEF.md` (decisions table) |
 | `/feza-toolkit:help` | Shows the FezaPlugin menu: the packages, every skill with the standard or method it is based on, how to call it and a suggested first step. Writes no file. | In chat |
 | `/feza-toolkit:lifecycle-pick` | Recommends a software development life cycle (SDLC) model. Scores the project on requirement clarity, team experience, customer involvement, time pressure and technology risk; compares Waterfall, Incremental and Iterative plus Agile/Scrum, Kanban, V-Model, Spiral and Hybrid; and gives the chosen model's pros and cons and a detailed plan (phases or sprints, roles, artefacts, cadence, risks). Reads scope, SRS, stakeholder, risk and estimate files when available. | `LIFECYCLE_PICK_<project>.md` |
-| `/feza-toolkit:full-package` | Orchestrator that runs the core skills of the other packages in a sensible order from a single project brief, feeding each output into the next. Choose a Mini (8 files), Standard (15 files) or Full (24+ files) package; the run ends with a `PACKAGE_<project>.md` manifest listing the generated files, suggested next steps and known gaps. All other packages must be installed. | Many documents plus `PACKAGE_<project>.md` |
+| `/feza-toolkit:full-package` | Orchestrator that runs the core skills of the other packages in a sensible order from a single project brief, feeding each output into the next. Choose a Mini (8 files), Standard (15 files) or Full (24+ files) package; the run ends with a `PACKAGE_<project>.md` manifest listing the generated files, suggested next steps and known gaps. All five documentation packages must be installed (`feza-sunum` is not needed). | Many documents plus `PACKAGE_<project>.md` |
 | `/feza-toolkit:demo-script` | Prepares a 10-15 minute presentation for stakeholders, investors, customers or a board: a timed flow (opening hook, problem, solution, live demo, architecture, numeric evidence such as PERT estimates, DRE and risk scores, standards compliance, closing) and a Q&A bank with prepared answers on ROI, schedule, risk, security, scalability, competition and adoption. Pulls its figures from existing FezaPlugin outputs. | `DEMO_SCRIPT_<project>.md` |
 | `/feza-toolkit:glossary` | Generates a bilingual Turkish-English glossary of requirements, project management, ISO/IEC standards, HCI and SQA terms, sorted alphabetically and by category. Each entry gives the translation, a definition, the source standard reference, the related FezaPlugin skill and a usage example. Needs no input, but can be filtered by area or term. | `GLOSSARY_<lang>.md` |
 
 > `brief-grill` is adapted from the [grill-me-skill (Rob Mitt)](https://github.com/robmitt/grill-me-skill) approach.
+
+### feza-sunum
+
+| Command | What it does | Output |
+|---------|--------------|--------|
+| `/feza-sunum:deck` | Builds a jury-specific presentation for a hackathon or jury from a project repository. Collects evidence from the repository and its documents first (README, `docs/`, manifests, test and benchmark scripts, earlier FezaPlugin outputs) and runs the project only after you approve the list of commands; takes the flow and timing from `DEMO_SCRIPT_<project>.md` when present. Derives the style from the jury: the sponsor's brand colour (darkened only as far as WCAG AA text contrast requires), the sector's own language and the jury's own published figures. Every figure in the deck is tied to an evidence ledger entry and carries a visible provenance label (measurement, test scenario, simulation, design target, estimate or external source); every limitation comes with an answer or a next step. The single-file HTML deck is checked against the S1-S16 thresholds with `verify-deck` (title >= 72 px, body >= 48 px, at most 60 words per page, AA contrast against the real background, no unsourced figure, no external resource, axe-core), rendered to PDF with Chromium and reviewed page by page. Writes no PPTX and no Q&A bank (that is `/feza-toolkit:demo-script`'s job). | `SUNUM_<project>.html`, `SUNUM_<project>.pdf`, `SUNUM_KANIT_<project>.md` |
+
+> **Node.js 20+ is needed for the automated checks and the PDF.** Playwright, axe-core and pdf.js
+> are installed on first use into a user cache, never into your repository; see the
+> [feza-sunum README](plugins/feza-sunum/README.md#dependencies). Intermediate files (check report,
+> page images, screenshots, command logs) go to `.feza/deck/<YYYYMMDD-HHMMSS>/`.
 
 ## Quick Start
 
@@ -202,8 +216,8 @@ Full instructions for every platform are in [docs/installation.md](docs/installa
 /plugin install feza-pm@feza
 ```
 
-Install any of `feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa` and
-`feza-toolkit` the same way.
+Install any of `feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit` and
+`feza-sunum` the same way.
 
 ### Codex
 
@@ -250,7 +264,8 @@ can also use a copy of the root `skills/` directory; see [docs/installation.md](
 4. **Delivery format.** The final document is written to your project root with a cover page,
    abstract, numbered table of contents, references and a "Known Gaps" section. Ask for the
    plain format to get a short header instead. A brief summary in chat points to the file and
-   suggests the next skill.
+   suggests the next skill. `/feza-sunum:deck` delivers its evidence file in this format and writes
+   the deck itself as a single HTML file and its PDF.
 
 ## Example flow
 
@@ -276,11 +291,15 @@ FezaPlugin/
 ├── gemini-extension.json             Gemini CLI extension
 ├── plugins/<package>/                Source of truth for each package
 │   ├── .claude-plugin/ .codex-plugin/ .cursor-plugin/   plugin manifests
-│   └── skills/<skill>/SKILL.md + references/
+│   └── skills/<skill>/SKILL.md + references/ (+ scripts/, assets/)
 ├── shared/                           Shared references, copied into every skill by sync.py
 ├── skills/                           Generated flat mirror of all skills (do not edit)
 ├── scripts/sync.py                   Copies shared files, mirrors skills, syncs versions
 ├── scripts/validate.py               Static checks run in CI
+├── tests/hci/                        verify-ui fixture suite
+├── tests/sunum/                      node:test suites for the feza-sunum scripts (deck/)
+├── .github/workflows/ci.yml          Sync, validation, script syntax, Markdown lint, HCI fixtures
+├── .github/workflows/sunum.yml       feza-sunum tests (deck job)
 ├── docs/                             Installation, architecture and skill authoring guides
 └── VERSION                           Single version for every manifest
 ```

@@ -1,6 +1,6 @@
 {
   "name": "feza-sunum",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Presentation skills for hackathons and juries: deck builds a jury-specific, evidence-backed HTML and PDF presentation from a project repository.",
   "author": {
     "name": "Feza"

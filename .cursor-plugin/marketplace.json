@@ -4,7 +4,7 @@
     "name": "Feza"
   },
   "metadata": {
-    "description": "FezaPlugin: 40 documentation and design skills for software teams across requirements, project management, HCI/UX, software quality assurance and a cross-package toolkit.",
+    "description": "FezaPlugin: 41 documentation, design and presentation skills for software teams across requirements, project management, HCI/UX, software quality assurance, presentations and a cross-package toolkit.",
     "pluginRoot": "plugins"
   },
   "plugins": [
@@ -31,7 +31,7 @@
     {
       "name": "feza-toolkit",
       "source": "feza-toolkit",
-      "description": "Cross-package utilities: brief clarification interview, skill menu, lifecycle model selection, full documentation package orchestration, demo script and bilingual glossary. full-package requires all FezaPlugin packages."
+      "description": "Cross-package utilities: brief clarification interview, skill menu, lifecycle model selection, full documentation package orchestration, demo script and bilingual glossary. full-package requires the five documentation packages."
     },
     {
       "name": "feza-sunum",
