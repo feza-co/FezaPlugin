@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `feza-game-review` package with the `game-review` skill (`/feza-game-review:game-review`):
+  playtest-based game HCI and UX review adapted from `feza-hci`. Separates interface friction from
+  intentional gameplay challenge and evaluates games across 48 checks in 9 groups
+  (`yapabildikleri`, `anlattiklari`, `kararlar`, `sayilar`, `zaman`, `dunya`, `saglamlik`,
+  `gorsel`, `canlilik`) using game-specific rules (O1-O12) plus adapted Nielsen, Dix, cognitive
+  load, colour/readability, copy and deceptive-pattern rules. Requires source code locations and
+  live gameplay evidence (screenshots, animated frame strips, tables or SVG charts) and applies a
+  second-pass counter-argument filter to severity 3-4 findings. Ships Python scripts for merging
+  multi-group runs (`scripts/birlestir.py`), generating a self-contained light-theme HTML report
+  with embedded WebP captures and reviewer response export (`scripts/rapor.py`, requires Pillow),
+  and optional FIFO queue-locked Unity batch execution (`scripts/oyna.py`), plus the synced
+  `scripts/verify-ui.mjs` accessibility verifier. Tests live in `tests/game-review/` and run in
+  `.github/workflows/game-review.yml`. FezaPlugin now ships 42 skills in 7 packages.
 - `feza-sunum` package with the `deck` skill (`/feza-sunum:deck`): builds a jury-specific,
   evidence-backed presentation for a hackathon or jury from a project repository. It reads the
   repository, its documents and `DEMO_SCRIPT_<project>.md` (flow and timing) when present, and runs

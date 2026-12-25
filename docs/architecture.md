@@ -42,7 +42,8 @@ FezaPlugin/
 │   │   ├── expected.json               expected exit code and FAIL/null codes
 │   │   ├── run.mjs                     fixture runner
 │   │   └── tokens/                     DTCG token fixtures for contrast.py
-│   └── sunum/deck/                     deck script tests and fixtures (not mirrored into skills/)
+│   ├── sunum/deck/                     deck script tests and fixtures (not mirrored into skills/)
+│   └── game-review/                    game-review Python script tests (not mirrored into skills/)
 ├── scripts/
 │   ├── sync.py                         Generates copies, mirror and versions
 │   └── validate.py                     Static checks
@@ -60,6 +61,7 @@ FezaPlugin/
 | `feza-sqa` | `/feza-sqa:<skill>` | 7 |
 | `feza-toolkit` | `/feza-toolkit:<skill>` | 6 |
 | `feza-sunum` | `/feza-sunum:<skill>` | 1 |
+| `feza-game-review` | `/feza-game-review:<skill>` | 1 |
 
 Skill names are unique across packages, which allows the flat root `skills/` mirror and
 name-based invocation in clients without namespaces.
@@ -111,7 +113,7 @@ shared/*.md ──────────────┐
                           ├──> plugins/<pkg>/skills/<skill>/references/   (generated copies)
 other skill's references ─┘                    │
                                                └──> skills/<skill>/       (generated mirror)
-VERSION ──> plugin.json x 18, gemini-extension.json, README badges
+VERSION ──> plugin.json x 21, gemini-extension.json, README badges
 ```
 
 ## Validation
@@ -140,6 +142,11 @@ into `skills/` either. It is run by `node --test "tests/sunum/deck/*.test.mjs"` 
 job of the `.github/workflows/sunum.yml` workflow, which runs when `plugins/feza-sunum/**` or
 `tests/sunum/**` changes.
 
+The `tests/game-review/` suite tests the `game-review` Python scripts (`birlestir.py`, `rapor.py`,
+`oyna.py`) with `unittest` and is not mirrored into `skills/` either. It is run by
+`python -m unittest discover -s tests/game-review -v` and in `.github/workflows/game-review.yml`
+when `plugins/feza-game-review/**` or `tests/game-review/**` changes.
+
 ## Skill execution model
 
 Every document-producing skill follows the same pipeline, defined by the shared references:
@@ -149,10 +156,10 @@ Every document-producing skill follows the same pipeline, defined by the shared 
    questions about critical gaps; detect the output language.
 2. **Generation**: draft the document in memory using the skill's own references.
 3. **Quality gate** (`references/quality-gate.md`): score the draft against the criteria set of
-   the package that produced it (feza-requirements, feza-pm, feza-hci, feza-sqa, feza-sunum, or
-   integrated package report), fix blocking issues, and revise up to two times when the draft is
-   below the threshold. The gate is internal: scores, criteria tables and revision notes are never
-   shown to the user or written to files.
+   the package that produced it (feza-requirements, feza-pm, feza-hci, feza-sqa, feza-sunum,
+   feza-game-review, or integrated package report), fix blocking issues, and revise up to two times
+   when the draft is below the threshold. The gate is internal: scores, criteria tables and revision
+   notes are never shown to the user or written to files.
 4. **Delivery** (`references/output-conventions.md`, `references/delivery-format.md`): write the
    final version with a cover page, abstract, numbered table of contents, references, appendices
    and a "Known Gaps" section, or a short header in plain format, then post a short summary in chat.

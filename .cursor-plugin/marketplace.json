@@ -4,7 +4,7 @@
     "name": "Feza"
   },
   "metadata": {
-    "description": "FezaPlugin: 41 documentation, design and presentation skills for software teams across requirements, project management, HCI/UX, software quality assurance, presentations and a cross-package toolkit.",
+    "description": "FezaPlugin: 42 documentation, design, presentation and game-review skills for software teams across requirements, project management, HCI/UX, software quality assurance, presentations, game UX reviews and a cross-package toolkit.",
     "pluginRoot": "plugins"
   },
   "plugins": [
@@ -37,6 +37,11 @@
       "name": "feza-sunum",
       "source": "feza-sunum",
       "description": "Presentation skills for hackathons and juries: deck builds a jury-specific, evidence-backed HTML and PDF presentation from a project repository."
+    },
+    {
+      "name": "feza-game-review",
+      "source": "feza-game-review",
+      "description": "Playtest-based game HCI and UX review skill: evaluates games across 48 checks and builds a self-contained HTML report with annotated screenshots, animated frame strips, charts and tables."
     }
   ]
 }

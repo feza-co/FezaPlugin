@@ -1,0 +1,41 @@
+name: Game Review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/feza-game-review/**"
+      - "tests/game-review/**"
+      - ".github/workflows/game-review.yml"
+  pull_request:
+    paths:
+      - "plugins/feza-game-review/**"
+      - "tests/game-review/**"
+      - ".github/workflows/game-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    name: game-review script tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: python -m pip install --no-cache-dir pillow
+
+      - name: Run game-review script tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m unittest discover -s tests/game-review -v

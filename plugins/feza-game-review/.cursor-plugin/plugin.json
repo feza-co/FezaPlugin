@@ -1,0 +1,21 @@
+{
+  "name": "feza-game-review",
+  "version": "2.5.0",
+  "description": "Playtest-based game HCI and UX review skill: evaluates games across 48 checks (controls, clarity, decisions, economy, pacing, world, polish, liveliness) and builds a self-contained HTML report with annotated screenshots, animated frame strips, charts and tables.",
+  "author": {
+    "name": "Feza"
+  },
+  "homepage": "https://github.com/feza-co/FezaPlugin/tree/main/plugins/feza-game-review",
+  "repository": "https://github.com/feza-co/FezaPlugin",
+  "license": "MIT",
+  "keywords": [
+    "game-review",
+    "game-ux",
+    "playtest",
+    "hci",
+    "usability",
+    "accessibility",
+    "agent-skills"
+  ],
+  "skills": "./skills/"
+}

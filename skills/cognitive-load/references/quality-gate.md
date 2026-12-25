@@ -39,6 +39,7 @@ Taslak v1 (bellekte) → Puanla (100 üzerinden) → Eşik ≥ 85 ve engelleyici
 | feza-hci — HCI | `HCI_REVIEW_`, `HEURISTIC_`, `USABILITY_`, `COGNITIVE_`, `COLOR_AUDIT_`, `PERSONAS_`, `PROTOTYPE_`, `DESIGN_THINKING_`, `DESIGN_RATIONALE_` |
 | feza-sqa — SQA | `SQA_PLAN_`, `TEST_PLAN_`, `METRICS_`, `INSPECTION_`, `TRACEABILITY_`, `CHANGE_`, `CR_`, `DEFECT_`, `DR_` |
 | feza-sunum — Sunum | `SUNUM_KANIT_` ile başlayanlar |
+| feza-game-review — Oyun İncelemesi | `bulgular.json` ve üretilen `index.html` (`game-review`) |
 | Bütünleşik paket raporu | Birden fazla çıktıyı tek dokümanda birleştiren raporlar (ör. `PACKAGE_`) |
 
 Eşleşme yoksa en yakın kriter seti seçilir; emin olunamıyorsa paket kriter setleri yerine yalnızca **Bölüm 4 engelleyicileri + "Teslim formatı" kriteri** ile kontrol edilir.
@@ -143,6 +144,16 @@ Sayısal araçlarla ölçülemeyen kriter statik incelemeyle kontrol edilir ve g
 | Bilinen Boşluklar | %10 | Bölüm yok | Etiketli | Gerekçeli + önerilen çözümlü |
 | Teslim formatı | %10 | Eksik | Kısmen | Tam |
 
+### feza-game-review — Oyun İncelemesi (`bulgular.json` ve `index.html`)
+
+| Kriter | Ağırlık | 1 | 3 | 5 |
+|--------|---------|---|---|---|
+| Kanıt tamlığı (her bulguda kod yeri `dosya:satır` + gözle görülür fotoğraf/film/tablo/grafik) | %30 | Çoğu bulgu kanıtsız | Bazı eksikler var | Her bulguda kod yeri ve oynanmış kanıt tam |
+| Önem ve ikinci geçiş (önem 3–4 için ölçüm + tersini savunma) | %25 | Ölçüm veya karşı görüş yok | Kısmen uygulanmış | Tüm 3–4 bulgular ölçümle doğrulanmış ve karşı argümanla tartılmış |
+| Döküm ve karar tutarlılığı (dökümsüz bulgu yok, rafa kaldırılan önerilmemiş) | %20 | Döküm eksik ya da çakışmalı | Kısmen | Döküm tam, bilinen eksikler işaretli, şişirme yok |
+| Somut öneri ve kural eşlemesi (O/H/D/B/R/Y/A kodu + tek karar + eyleme dönük öneri) | %15 | Genel ifadeler | Kısmen | Her bulgu kuralla eşli ve somut önerili |
+| Rapor sayfası kalitesi (`rapor.py` hatasız, kırık görsel yok, E1–E29 kontrolü) | %10 | Hatalı/kırık | Kısmen kontrol | Temiz HTML çıktısı ve doğrulanmış erişilebilirlik |
+
 ### Bütünleşik Paket Raporu
 
 | Kriter | Ağırlık |
@@ -169,6 +180,7 @@ Bütünleşik paket raporu setinde her kriter yine 1-5 puanlanır (1 = yok, 3 = 
 - Etiketsiz maliyet/ücret rakamı ("Varsayım: ..." etiketi olmadan).
 - feza-hci arayüz çıktılarında E1-E29 eşiklerinden birinin sağlanmaması (bkz. feza-hci engelleyicileri).
 - feza-sunum sunum çıktılarında verify-deck FAIL (S10 hariç) ya da defterde karşılığı olmayan rakam.
+- feza-game-review çıktılarında kod yeri veya görsel/sayısal kanıtı olmayan bulgu, ya da ölçüm ve ikinci geçiş olmadan önem 3–4 verilmesi.
 
 ## 5. Görünürlük Kuralları
 
