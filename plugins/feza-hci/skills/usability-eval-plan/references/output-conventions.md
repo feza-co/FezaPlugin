@@ -18,6 +18,7 @@
 | `comm-plan` | `COMM_PLAN_<proje>.md` |
 | `competitor-analysis` | `COMPETITORS_<proje>.md` |
 | `deck` | `SUNUM_<proje>.html`, `SUNUM_<proje>.pdf`, `SUNUM_KANIT_<proje>.md` |
+| `game-review` | `Builds/inceleme/<ad>/bulgular.json`, `Builds/inceleme/<ad>/index.html` |
 
 `<proje>` değeri sırasıyla:
 1. `package.json` / `pyproject.toml` / `Cargo.toml` `name` alanı
@@ -30,7 +31,7 @@ Hepsi **kebab-case**'e dönüştürülür (boşluk → tire, küçük harf, Tür
 
 Tüm çıktılar **proje kök dizinine** yazılır. Alt klasör YOK. Bir `docs/` klasörü zaten varsa, opsiyonel olarak `docs/` altına da yazılabilir; yoksa kök.
 
-`feza-sunum` paketinin görsel çıktıları (sunum HTML/PDF, video) Markdown ve "diyagram üretilmez" kuralının dışındadır; bunlara eşlik eden `SUNUM_KANIT_` ve `VIDEO_` raporları bu belgedeki kurallara uyar. Ara çalışma dosyaları proje kökünde `.feza/` altında tutulur.
+`feza-sunum` paketinin görsel çıktıları (sunum HTML/PDF, video) ile `feza-game-review` paketinin tek dosya inceleme raporu (`bulgular.json`, `index.html`) Markdown ve "diyagram üretilmez" kuralının dışındadır; `feza-sunum` için `SUNUM_KANIT_` ve `VIDEO_` raporları bu belgedeki kurallara uyar. Ara çalışma dosyaları proje kökünde `.feza/` (ya da `feza-game-review` için inceleme klasörü) altında tutulur.
 
 ## Üst Bilgi
 
@@ -43,7 +44,7 @@ Varsayılan teslim formatında üst bilgi alanları **kapak sayfasındaki tabloy
 > Standart/Kaynak: <ilgili standart, ör. ISO/IEC/IEEE 29148:2018>
 ```
 
-`<paket>` ad alanları: `feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit`, `feza-sunum` (ör. `/feza-requirements:srs-generate`, `/feza-pm:wbs`).
+`<paket>` ad alanları: `feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit`, `feza-sunum`, `feza-game-review` (ör. `/feza-requirements:srs-generate`, `/feza-pm:wbs`).
 
 ## Teslim Formatı
 

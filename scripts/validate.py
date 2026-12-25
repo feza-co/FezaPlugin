@@ -37,6 +37,7 @@ PACKAGES: dict[str, list[str]] = {
                  "defect-report"],
     "feza-toolkit": ["help", "lifecycle-pick", "full-package", "demo-script", "glossary", "brief-grill"],
     "feza-sunum": ["deck"],
+    "feza-game-review": ["game-review"],
 }
 
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -59,7 +60,7 @@ SKIP_DIRS = {".git", ".claude", ".code-review-graph", "node_modules", "__pycache
 TEXT_SUFFIXES = {".md", ".json", ".py", ".mjs", ".js", ".cjs", ".yml", ".yaml", ".txt", ".toml", ".cfg", ".ini", ""}
 
 REF_RE = re.compile(r"references/([A-Za-z0-9._-]+\.md)")
-CROSSLINK_RE = re.compile(r"/(feza-[a-z]+):([a-z0-9-]+)")
+CROSSLINK_RE = re.compile(r"/(feza-[a-z0-9-]+):([a-z0-9-]+)")
 GENERATED_PREFIX = "<!-- generated from "
 
 # A `scripts/<file>` reference counts only when nothing alphanumeric, '/', '.' or

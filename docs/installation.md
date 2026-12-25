@@ -1,6 +1,6 @@
 # Installation
 
-FezaPlugin ships six packages from one repository:
+FezaPlugin ships seven packages from one repository:
 
 | Package | Skills |
 |---------|-------:|
@@ -10,10 +10,11 @@ FezaPlugin ships six packages from one repository:
 | `feza-sqa` | 7 |
 | `feza-toolkit` | 6 |
 | `feza-sunum` | 1 |
+| `feza-game-review` | 1 |
 
 Install only what you need. `/feza-toolkit:full-package` calls skills from the documentation
 packages, so install all five of them (`feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa` and
-`feza-toolkit`) if you plan to use it. It does not use `feza-sunum`.
+`feza-toolkit`) if you plan to use it. It does not use `feza-sunum` or `feza-game-review`.
 
 - [Claude Code](#claude-code)
 - [Codex](#codex)
@@ -21,6 +22,7 @@ packages, so install all five of them (`feza-requirements`, `feza-pm`, `feza-hci
 - [Gemini CLI](#gemini-cli)
 - [Other Agent Skills clients](#other-agent-skills-clients)
 - [Runtime dependencies of feza-sunum](#runtime-dependencies-of-feza-sunum)
+- [Runtime dependencies of feza-game-review](#runtime-dependencies-of-feza-game-review)
 - [Updating and removing](#updating-and-removing)
 - [Troubleshooting](#troubleshooting)
 
@@ -37,6 +39,7 @@ The repository is a Claude Code plugin marketplace named `feza`
 /plugin install feza-sqa@feza
 /plugin install feza-toolkit@feza
 /plugin install feza-sunum@feza
+/plugin install feza-game-review@feza
 ```
 
 Skills are then available as `/feza-<package>:<skill>`, for example
@@ -98,7 +101,7 @@ repository has a Cursor marketplace file at `.cursor-plugin/marketplace.json`
 ## Gemini CLI
 
 The repository root is a Gemini CLI extension (`gemini-extension.json`). Its skills come from the
-generated root `skills/` directory, which contains all 41 skills.
+generated root `skills/` directory, which contains all 42 skills.
 
 ```bash
 gemini extensions install https://github.com/feza-co/FezaPlugin
@@ -158,6 +161,19 @@ code 2 and a message naming it. From the installed `deck` skill folder,
 `node scripts/deps.mjs --check` lists what the cache holds and `node scripts/deps.mjs --install`
 fills it ahead of time.
 
+## Runtime dependencies of feza-game-review
+
+The `game-review` skill in `feza-game-review` runs Python 3.10+ helper scripts:
+
+- `scripts/birlestir.py` and `scripts/oyna.py` use only the Python standard library.
+- `scripts/rapor.py` requires **Pillow** (`pip install pillow`) to crop, resize and embed WebP
+  screenshots and animated frame strips into the single-file `index.html` report.
+- `scripts/verify-ui.mjs` (optional, Node.js 18+) validates the generated HTML report against
+  E1-E29 using the same per-user Playwright/axe-core cache as `feza-hci`.
+- `scripts/oyna.py` (optional) integrates with Unity batch mode via `UNITY_EXE`,
+  `GAME_REVIEW_METHOD` and `GAME_REVIEW_OUT`; non-Unity games use standard screenshot capture with
+  the same `bulgular.json` format.
+
 ## Updating and removing
 
 - **Claude Code:** `/plugin marketplace update feza`, then reinstall or update the plugins from
@@ -171,7 +187,7 @@ fills it ahead of time.
 - **A skill cannot find `references/...`:** make sure the whole skill folder was copied,
   including `references/`. Every skill is self-contained.
 - **`full-package` reports a missing package:** install all five documentation packages
-  (every package except `feza-sunum`).
+  (every package except `feza-sunum` and `feza-game-review`).
 - **`deck` stops with a missing dependency:** install Node.js 20 or later, unset
   `FEZA_SUNUM_NO_INSTALL`, and run `node scripts/deps.mjs --install` from the `deck` skill folder.
   On Linux, follow the printed `install-deps` command if Chromium's system libraries are missing.

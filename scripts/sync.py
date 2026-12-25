@@ -55,6 +55,7 @@ CROSS_SKILL_SCRIPTS: list[tuple[str, str, str]] = [
     ("hci-execute", "verify-ui.mjs", "color-audit"),
     ("hci-execute", "verify-ui.mjs", "cognitive-load"),
     ("hci-execute", "verify-ui.mjs", "hci-review"),
+    ("hci-execute", "verify-ui.mjs", "game-review"),
     ("hci-execute", "contrast.py", "heuristic-eval"),
     ("hci-execute", "contrast.py", "color-audit"),
     ("hci-execute", "contrast.py", "cognitive-load"),

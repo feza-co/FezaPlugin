@@ -5,7 +5,7 @@
     "url": "https://github.com/feza-co"
   },
   "metadata": {
-    "description": "FezaPlugin: 41 documentation, design and presentation skills for software teams across requirements, project management, HCI/UX, software quality assurance, presentations and a cross-package toolkit."
+    "description": "FezaPlugin: 42 documentation, design, presentation and game-review skills for software teams across requirements, project management, HCI/UX, software quality assurance, presentations, game UX reviews and a cross-package toolkit."
   },
   "plugins": [
     {
@@ -102,6 +102,21 @@
         "hackathon"
       ],
       "homepage": "https://github.com/feza-co/FezaPlugin/tree/main/plugins/feza-sunum",
+      "license": "MIT"
+    },
+    {
+      "name": "feza-game-review",
+      "source": "./plugins/feza-game-review",
+      "description": "Playtest-based game HCI and UX review skill: evaluates games across 48 checks and builds a self-contained HTML report with annotated screenshots, animated frame strips, charts and tables.",
+      "category": "productivity",
+      "keywords": [
+        "game-review",
+        "game-ux",
+        "playtest",
+        "hci",
+        "usability"
+      ],
+      "homepage": "https://github.com/feza-co/FezaPlugin/tree/main/plugins/feza-game-review",
       "license": "MIT"
     }
   ]

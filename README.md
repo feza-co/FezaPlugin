@@ -2,18 +2,19 @@
 
 [![CI](https://github.com/feza-co/FezaPlugin/actions/workflows/ci.yml/badge.svg)](https://github.com/feza-co/FezaPlugin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.4.0-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.5.0-informational.svg)](CHANGELOG.md)
 [![Platforms](https://img.shields.io/badge/platforms-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20CLI-555.svg)](docs/installation.md)
 
 [Türkçe](README.tr.md)
 
-FezaPlugin is a set of 41 agent skills in six packages that turn a project brief or an existing
+FezaPlugin is a set of 42 agent skills in seven packages that turn a project brief or an existing
 codebase into standards-aligned software engineering documents: requirements specifications,
 project plans, UX evaluations and quality assurance plans, plus working, accessibility-checked
-user interfaces designed from HCI principles and evidence-backed presentation decks for hackathon
-juries. Each skill reads what is already in your repository, asks at most a few targeted
-questions, and writes a complete, review-ready Markdown document to your project (a deck also
-comes as an HTML file and its PDF).
+user interfaces designed from HCI principles, evidence-backed presentation decks for hackathon
+juries and playtest-based game UX/HCI reviews. Each skill reads what is already in your repository,
+asks at most a few targeted questions, and writes a complete, review-ready Markdown document to
+your project (a deck also comes as an HTML file and its PDF, and a game review produces a
+self-contained HTML report).
 
 ## Why FezaPlugin
 
@@ -39,10 +40,12 @@ comes as an HTML file and its PDF).
 | [`feza-sqa`](plugins/feza-sqa) | 7 | Software quality assurance: SQA plan, test plan, metrics, inspection, traceability, change and defect control |
 | [`feza-toolkit`](plugins/feza-toolkit) | 6 | Cross-package utilities: brief clarification interview, menu, lifecycle selection, full package orchestration, demo script, glossary |
 | [`feza-sunum`](plugins/feza-sunum) | 1 | Presentations for hackathons and juries: jury-specific, evidence-backed HTML and PDF decks from a project repository |
+| [`feza-game-review`](plugins/feza-game-review) | 1 | Playtest-based game HCI and UX reviews: 48 checks in 9 groups with a self-contained interactive HTML report |
 
 > **Note:** `/feza-toolkit:full-package` calls skills from the other documentation packages.
 > Install the five documentation packages (`feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`,
-> `feza-toolkit`) to generate a complete documentation set; `feza-sunum` is not required for it.
+> `feza-toolkit`) to generate a complete documentation set; `feza-sunum` and `feza-game-review` are
+> not required for it.
 
 ## Skills
 
@@ -187,7 +190,7 @@ Related tools and references:
 | `/feza-toolkit:brief-grill` | Pins down a brief through a decision-tree interview: asks one multiple-choice question at a time (problem and whose problem, target user, what the solution is and is not, key features, constraints, success criteria, risks, delivery) until every branch of the tree is resolved, then appends the decisions and open assumptions to the brief. No total question limit; asks nothing that can be read from files. | Updated `BRIEF.md` (decisions table) |
 | `/feza-toolkit:help` | Shows the FezaPlugin menu: the packages, every skill with the standard or method it is based on, how to call it and a suggested first step. Writes no file. | In chat |
 | `/feza-toolkit:lifecycle-pick` | Recommends a software development life cycle (SDLC) model. Scores the project on requirement clarity, team experience, customer involvement, time pressure and technology risk; compares Waterfall, Incremental and Iterative plus Agile/Scrum, Kanban, V-Model, Spiral and Hybrid; and gives the chosen model's pros and cons and a detailed plan (phases or sprints, roles, artefacts, cadence, risks). Reads scope, SRS, stakeholder, risk and estimate files when available. | `LIFECYCLE_PICK_<project>.md` |
-| `/feza-toolkit:full-package` | Orchestrator that runs the core skills of the other packages in a sensible order from a single project brief, feeding each output into the next. Choose a Mini (8 files), Standard (15 files) or Full (24+ files) package; the run ends with a `PACKAGE_<project>.md` manifest listing the generated files, suggested next steps and known gaps. All five documentation packages must be installed (`feza-sunum` is not needed). | Many documents plus `PACKAGE_<project>.md` |
+| `/feza-toolkit:full-package` | Orchestrator that runs the core skills of the other packages in a sensible order from a single project brief, feeding each output into the next. Choose a Mini (8 files), Standard (15 files) or Full (24+ files) package; the run ends with a `PACKAGE_<project>.md` manifest listing the generated files, suggested next steps and known gaps. All five documentation packages must be installed (`feza-sunum` and `feza-game-review` are not needed). | Many documents plus `PACKAGE_<project>.md` |
 | `/feza-toolkit:demo-script` | Prepares a 10-15 minute presentation for stakeholders, investors, customers or a board: a timed flow (opening hook, problem, solution, live demo, architecture, numeric evidence such as PERT estimates, DRE and risk scores, standards compliance, closing) and a Q&A bank with prepared answers on ROI, schedule, risk, security, scalability, competition and adoption. Pulls its figures from existing FezaPlugin outputs. | `DEMO_SCRIPT_<project>.md` |
 | `/feza-toolkit:glossary` | Generates a bilingual Turkish-English glossary of requirements, project management, ISO/IEC standards, HCI and SQA terms, sorted alphabetically and by category. Each entry gives the translation, a definition, the source standard reference, the related FezaPlugin skill and a usage example. Needs no input, but can be filtered by area or term. | `GLOSSARY_<lang>.md` |
 
@@ -204,6 +207,17 @@ Related tools and references:
 > [feza-sunum README](plugins/feza-sunum/README.md#dependencies). Intermediate files (check report,
 > page images, screenshots, command logs) go to `.feza/deck/<YYYYMMDD-HHMMSS>/`.
 
+### feza-game-review
+
+| Command | What it does | Output |
+|---------|--------------|--------|
+| `/feza-game-review:game-review` | Playtest-based game HCI and UX review adapted from `feza-hci`: separates interface friction from intentional gameplay challenge and audits a game across 48 checks in 9 groups (controls, clarity and readability, decisions, economy/systems, pacing and bots, world logic, genre comparison and edge cases, visual craft, and liveliness). Requires code locations and live gameplay evidence (screenshots, animated frame strips, tables or charts), applies a second-pass counter-argument filter to severity 3-4 findings, merges multi-group runs (`scripts/birlestir.py`), builds a self-contained light-theme HTML report (`scripts/rapor.py`) and checks the report page against E1-E29 (`scripts/verify-ui.mjs`). | `Builds/inceleme/<name>/bulgular.json`, `Builds/inceleme/<name>/index.html` |
+
+> **Python 3.10+ and Pillow are needed to generate the HTML report.** Node.js 18+ is optional (for
+> the automated E1-E29 check on `index.html`) and Unity is optional (`scripts/oyna.py` provides a
+> queue-locked batch adapter; other engines use standard screenshot capture). See the
+> [feza-game-review README](plugins/feza-game-review/README.md#dependencies).
+
 ## Quick Start
 
 Full instructions for every platform are in [docs/installation.md](docs/installation.md).
@@ -216,8 +230,8 @@ Full instructions for every platform are in [docs/installation.md](docs/installa
 /plugin install feza-pm@feza
 ```
 
-Install any of `feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit` and
-`feza-sunum` the same way.
+Install any of `feza-requirements`, `feza-pm`, `feza-hci`, `feza-sqa`, `feza-toolkit`,
+`feza-sunum` and `feza-game-review` the same way.
 
 ### Codex
 
@@ -265,7 +279,8 @@ can also use a copy of the root `skills/` directory; see [docs/installation.md](
    abstract, numbered table of contents, references and a "Known Gaps" section. Ask for the
    plain format to get a short header instead. A brief summary in chat points to the file and
    suggests the next skill. `/feza-sunum:deck` delivers its evidence file in this format and writes
-   the deck itself as a single HTML file and its PDF.
+   the deck itself as a single HTML file and its PDF; `/feza-game-review:game-review` delivers its
+   findings as `bulgular.json` and a self-contained interactive `index.html`.
 
 ## Example flow
 
@@ -298,8 +313,10 @@ FezaPlugin/
 ├── scripts/validate.py               Static checks run in CI
 ├── tests/hci/                        verify-ui fixture suite
 ├── tests/sunum/                      node:test suites for the feza-sunum scripts (deck/)
+├── tests/game-review/                unittest suite for the feza-game-review Python scripts
 ├── .github/workflows/ci.yml          Sync, validation, script syntax, Markdown lint, HCI fixtures
 ├── .github/workflows/sunum.yml       feza-sunum tests (deck job)
+├── .github/workflows/game-review.yml feza-game-review script tests
 ├── docs/                             Installation, architecture and skill authoring guides
 └── VERSION                           Single version for every manifest
 ```
